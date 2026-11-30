@@ -1,0 +1,28 @@
+<section class="gk-sec" id="anmeldung">
+ <div class="w">
+  <h2>Register for a group course in Gratkorn</h2>
+  <div class="gk-form">
+   <form id="gkForm" novalidate>
+    <b>1. Choose a course</b>
+    <div class="gk-opts" id="gkOpts"><p>Loading courses …</p></div>
+    <div id="gkHalf"></div>
+    <div id="gkKids"></div>
+    <b>2. Your details</b>
+    <div class="gk-f" style="margin-top:8px">
+     <div><label for="gkName">Your name *</label><input id="gkName" required autocomplete="name"></div>
+     <div><label for="gkEmail">Email *</label><input id="gkEmail" type="email" required autocomplete="email"></div>
+     <div><label for="gkPhone">Phone *</label><input id="gkPhone" type="tel" required autocomplete="tel"></div>
+     <div><label for="gkPart">Participant name *</label><input id="gkPart" required></div>
+     <div><label for="gkAge">Age (years) *</label><input id="gkAge" type="number" min="5" max="99" inputmode="numeric" required></div>
+     <div class="gk-two" hidden><label for="gkPart2">Name of the 2nd child *</label><input id="gkPart2"></div><div class="gk-two" hidden><label for="gkAge2">Age of the 2nd child *</label><input id="gkAge2" type="number" min="5" max="14" inputmode="numeric"></div>
+     <div class="full"><label for="gkNote">Note (optional)</label><textarea id="gkNote" rows="2" maxlength="500"></textarea></div><div class="full"><label for="gkCode">Voucher / discount code (optional)</label><input id="gkCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+    </div>
+    <input class="gk-hp" id="gkWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="gk-rules" style="background:#FFF8E6;border:1px solid #F3D58A;border-radius:14px;padding:14px 16px;margin:6px 0 14px;font-size:.92rem;line-height:1.5;color:#10324A"><b>Please read before registering</b><ul style="margin:8px 0 0;padding-left:20px"><li><b>Cancellation:</b> free up to 7 days before the course starts · less than 7 days before the start, 50 % of the course price is charged · from the first course day no refund is possible.</li><li><b>Illness:</b> you can pass the place on to someone else free of charge at any time.</li><li><b>Kids course prices:</b> early-bird price 129 € – semester break until 15 Jan 2027, Easter holidays until 20 Feb 2027 (then 149 €). Adults: early-bird price 219 € until 20 Feb 2027 (then 249 €), only the first 5 dates 129 € (then 149 €). Sibling discount at the regular price: −15 € for each additional child, deducted automatically when you use the same email address (not combined with the early-bird price).</li><li><b>Be on time:</b> please arrive 10 minutes before the lesson so there is enough time to change and get ready.</li><li><b>Pool area:</b> only participants and teachers are allowed in the pool area – parents and companions please wait outside.</li></ul></div>
+    <label class="gk-chk"><input type="checkbox" id="gkAccept" required> <span>I accept the cancellation terms above, the <a href="https://schwimmschulemo.at/wp-content/uploads/2026/11/AGB2026-11.pdf" target="_blank" rel="noopener">terms and conditions</a> and the <a href="https://schwimmschulemo.at/datenschutz/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+    <button class="gk-btn" type="submit" id="gkSubmit">Continue to payment →</button>
+    <div id="gkMsg" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>

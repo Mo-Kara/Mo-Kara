@@ -1,0 +1,64 @@
+<!-- EN pages: one English menu (Mo 30.11.2026). Same menu on /english/, /swimming-lessons-gratkorn/, /english/blog/ and English blog posts. All links stay in English. Undo = deactivate this snippet. -->
+<style id="mo-ennav-css">
+ul[data-ennav] a.mo-ennav-gk{color:#E8456B!important;font-weight:800!important}
+ul[data-ennav] .mo-ennav-new{margin-left:6px;padding:2px 7px;border-radius:99px;background:#E8456B;color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+ul[data-ennav] a.mo-ennav-book{background:linear-gradient(135deg,#E3C25E,#C9A227)!important;color:#1B1606!important;font-weight:700!important;border-radius:999px!important;padding:10px 18px!important;text-decoration:none!important;display:inline-block;text-align:center;border:0!important}
+.enp-who,#who{scroll-margin-top:90px}
+@media(min-width:1101px){ul[data-ennav] li.mo-ennav-m{display:none!important}}
+</style>
+<script>
+(function(){
+  try {
+    var path = location.pathname, lang = (document.documentElement.lang || '').toLowerCase();
+    var enPage = /^\/(english|swimming-lessons-gratkorn)(\/|$)/.test(path);
+    if (!enPage && lang.indexOf('en') !== 0) return;
+    if (/^\/(app|wp-admin|ar)(\/|$)/.test(path)) return;
+    var B = 'https://schwimmschulemo.at', E = B + '/english/';
+    var ITEMS = [
+      [E + '#who', 'Kids &amp; Adults'],
+      [E + '#courses', 'Courses &amp; Prices'],
+      [B + '/swimming-lessons-gratkorn/', '<span aria-hidden="true">📍</span>Gratkorn<span class="mo-ennav-new">NEW</span>', 'mo-ennav-gk'],
+      [E + '#mo', 'About Mo'],
+      [E + 'blog/', 'Guide'],
+      [E + '#contact', 'Contact', '', 'mo-ennav-m']
+    ];
+    // German version of this page (keep the page's own "Deutsch" link if it has one)
+    function deHref(ul) {
+      var a = ul.querySelector('a[hreflang="de"]');
+      if (a) return a.getAttribute('href');
+      if (/^\/swimming-lessons-gratkorn/.test(path)) return B + '/schwimmkurse-gratkorn/';
+      if (/^\/english\/blog/.test(path)) return B + '/blog/';
+      return B + '/';
+    }
+    function build(ul) {
+      if (ul.getAttribute('data-ennav')) return;
+      var de = deHref(ul), ar = ul.querySelector('a[hreflang="ar"]');
+      var bookOld = ul.querySelector('a.nav-book, a.mbk-book, a.nav-cta');
+      var h = '';
+      var onEn = path === '/english/' || path === '/english';
+      ITEMS.forEach(function (t) {
+        if (onEn && t[0].indexOf(E + '#') === 0) t = [t[0].replace(E, '')].concat(t.slice(1)); // same page: jump, no reload
+        var on = t[0].split('#')[0].replace(B, '') === path && t[0].indexOf('#') < 0;
+        h += '<li' + (t[3] ? ' class="' + t[3] + '"' : '') + '><a href="' + t[0] + '"' + (t[2] ? ' class="' + t[2] + '"' : '') + (on ? ' aria-current="page"' : '') + '>' + t[1] + '</a></li>';
+      });
+      h += '<li><a class="nav-lang mbk-lang" href="' + de + '" hreflang="de" lang="de">Deutsch</a></li>';
+      if (ar) h += '<li class="mo-ennav-m">' + ar.outerHTML + '</li>';
+      h += '<li><a class="' + (bookOld && bookOld.classList.contains('mbk-book') ? 'mbk-book ' : 'nav-book ') + 'mo-ennav-book" href="' + B + '/buchen/?lang=en" data-cta="ennav_book">Book now</a></li>';
+      ul.innerHTML = h;
+      ul.setAttribute('data-ennav', '1');
+    }
+    function run() {
+      var uls = document.querySelectorAll('#moEnNavLinks, #moIntNavLinks, #moBkNavLinks');
+      for (var i = 0; i < uls.length; i++) build(uls[i]);
+      // one anchor for the "Who it's for" section (kids + adults cards sit in the same section)
+      var who = document.querySelector('.enp-who');
+      if (who && !document.getElementById('who')) {
+        who.id = 'who';
+        if (location.hash === '#who') who.scrollIntoView();
+      }
+    }
+    run();
+    document.addEventListener('DOMContentLoaded', run);
+  } catch (e) {}
+})();
+</script>

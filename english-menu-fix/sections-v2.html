@@ -1,0 +1,363 @@
+<!-- Gratkorn EN premium (draft 9 Nov 2026). Replaces everything inside <div class="gk"> on page 38948 (/swimming-lessons-gratkorn/).
+     Mirrors the live German page 38797. Keep: header, .gk styles, the original English form section #anmeldung (put it where GK-FORM is; fix its price text 119/100 -> 129/149), form script, data-gkpick script. -->
+<style id="smo-gk-mobile-fix">/* smo-gk mobile fix 2026-11-09: Elementor kit makes buttons nowrap and white text on hover/focus */
+.gk #gkOpts{grid-template-columns:minmax(0,1fr)}
+.gk .gk-mtabs button,.gk .gk-stabs button{white-space:normal}
+.gk .gk-opt>span{min-width:0;overflow-wrap:anywhere}
+.gk .gk-stabs button:hover,.gk .gk-stabs button:focus,.gk .gk-mtabs button:not(.on):hover,.gk .gk-mtabs button:not(.on):focus{color:#0B3D5C}
+.gk .gk-stabs button:not(.on):hover,.gk .gk-stabs button:not(.on):focus{background-color:#fff}
+.gk .gk-mtabs button:not(.on):hover,.gk .gk-mtabs button:not(.on):focus{background-color:transparent}
+</style>
+<style>
+.gp{--ink:#0B2236;--navy:#072A40;--gold:#C9A227;--gold-l:#E9D18A;--ivory:#FBF8F2;--line:#E7E1D3;--mut:#5A6B7A;--sea:#0E6F78;font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.gp *,.gp *::before,.gp *::after{box-sizing:border-box}
+.gp .w{max-width:1120px;margin:0 auto;padding:0 20px}
+.gp h1,.gp h2,.gp h3{letter-spacing:-.025em;margin:0;text-wrap:balance;font-family:inherit}
+.gp p{margin:0}
+.gp .eye{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.gp .sec{padding:80px 0}
+.gp .h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:800;line-height:1.12;margin:12px 0 14px;color:var(--navy)}
+.gp .sub{font-size:1.05rem;line-height:1.65;color:var(--mut);max-width:660px}
+.gp .c{text-align:center}.gp .c .sub{margin:0 auto}
+.gp .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none!important;transition:transform .2s}
+.gp .btn:hover{transform:translateY(-2px)}
+.gp a:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+.gp .gold{background:linear-gradient(135deg,#E3C25E,#C9A227);color:#1B1606!important;box-shadow:0 10px 28px rgba(201,162,39,.35)}
+.gp .ghost{border:1px solid rgba(255,255,255,.35);color:#fff!important}
+/* Hero */
+.gp-hero{background:radial-gradient(900px 500px at 85% 0%,rgba(201,162,39,.16),transparent 60%),linear-gradient(160deg,#061E2F 0%,#0A3550 100%);color:#fff;padding:56px 0 72px}
+.gp-hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.gp-hero .lang{flex-shrink:0;display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:700}
+.gp-hero .lang a{padding:6px 12px;color:rgba(255,255,255,.75);text-decoration:none}.gp-hero .lang a.on{background:#fff;color:var(--navy)}
+.gp-hero .g{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.gp-hero h1{color:#fff!important;font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:800;line-height:1.06;margin:0 0 20px}
+.gp-hero h1 em{font-style:normal;background:linear-gradient(90deg,#F0D98C,#C9A227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gp-hero .lead{font-size:1.1rem;line-height:1.7;color:rgba(255,255,255,.82);max-width:560px;margin-bottom:28px}
+.gp-hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.gp-hero .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 26px;margin:40px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.12);list-style:none}
+.gp-hero .facts b{display:block;font-size:1.2rem;color:var(--gold-l)}
+.gp-hero .facts span{font-size:.84rem;color:rgba(255,255,255,.7)}
+.gp-ch{background:linear-gradient(180deg,#FFFDF8,#F6F0E2);color:var(--ink);border-radius:26px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);border:1px solid rgba(201,162,39,.4)}
+.gp-ch h2{text-align:left;font-size:1.2rem;color:var(--navy);margin-bottom:4px}
+.gp-ch>p{font-size:.88rem;color:var(--mut);margin-bottom:6px}
+.gp-ch a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-top:10px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.gp-ch a:hover{border-color:var(--gold);transform:translateX(3px)}
+.gp-ch a b{color:var(--navy);font-size:1rem}
+.gp-ch a small{grid-column:1;font-size:.82rem;color:var(--mut)}
+.gp-ch a span{grid-row:1/3;grid-column:2;font-weight:800;color:var(--sea);white-space:nowrap}
+.gp-ch .cap{margin-top:14px;font-size:.8rem;color:#7C7461;text-align:center;line-height:1.5}
+/* Kursblöcke */
+.gp-blk .head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.gp-blk .pill{display:inline-flex;gap:8px;align-items:center;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.85rem;color:var(--mut);white-space:nowrap}
+.gp-blk .pill b{color:var(--navy)}
+.gp-wk{margin-top:30px}
+.gp-wk>h3{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;font-size:1.15rem;color:var(--navy);margin-bottom:14px}
+.gp-wk>h3 span{font-size:.9rem;font-weight:600;color:var(--mut)}
+.gp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gp-o{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;padding:22px;background:#fff}
+.gp-o.feat{border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF6,#fff)}
+.gp-o .tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+.gp-o.feat .tag{color:#9A7A10}
+.gp-o h4{font-size:1.2rem;margin:8px 0 6px;color:var(--navy);font-family:inherit}
+.gp-o .price{display:flex;align-items:baseline;gap:10px;margin:4px 0 2px}
+.gp-o .price b{font-size:1.9rem;color:var(--navy);letter-spacing:-.02em}
+.gp-o .price s{color:#98A3AD;font-size:.95rem}
+.gp-o .early{font-size:.82rem;color:#9A7A10;font-weight:700}
+.gp-o ul{list-style:none;padding:0;margin:14px 0 16px;flex:1}
+.gp-o li{position:relative;padding:7px 0 7px 24px;border-bottom:1px dashed var(--line);font-size:.92rem;color:var(--ink)}
+.gp-o li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.gp-o dl{margin:12px 0 16px;flex:1}
+.gp-o dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.gp-o dt{color:var(--mut)}.gp-o dd{margin:0;font-weight:800;color:var(--navy);white-space:nowrap}
+.gp-o>a{display:block;text-align:center;padding:13px;border-radius:999px;border:1px solid var(--navy);color:var(--navy)!important;font-weight:700;text-decoration:none}
+.gp-o.feat>a{border:0;background:linear-gradient(135deg,#E3C25E,#C9A227);color:#1B1606!important}
+.gp-o .mini{margin-top:10px;font-size:.8rem;color:var(--mut);line-height:1.45}
+.gp-blk .note{margin-top:18px;font-size:.9rem;color:var(--mut);line-height:1.6}
+.gp h2.h2{text-align:inherit}
+.gp section.gp-hero{padding:56px 0 72px}
+.gp-wks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.gp-wkc{border:1px solid var(--line);border-radius:22px;padding:22px;background:#fff}
+.gp-wkc:first-child{border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF6,#fff)}
+.gp-wkc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gp-wkc .top small{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+.gp-wkc h3{font-size:1.15rem;color:var(--navy);margin:4px 0 0}
+.gp-wkc .price{display:flex;white-space:nowrap;align-items:baseline;gap:8px}.gp-wkc .price b{font-size:1.9rem;color:var(--navy);letter-spacing:-.02em}.gp-wkc .price s{color:#98A3AD}
+.gp-wkc .early{font-size:.82rem;color:#9A7A10;font-weight:700;margin:6px 0 10px}
+.gp-wkc .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px dashed var(--line)}
+.gp-wkc .row b{display:block;color:var(--navy);font-size:.98rem}.gp-wkc .row span{display:block;font-weight:700;font-size:.92rem;color:var(--ink)}.gp-wkc .row small{display:block;font-size:.84rem;color:var(--mut)}
+.gp-wkc .row a{flex:0 0 auto;padding:11px 18px;border-radius:999px;background:var(--navy);color:#fff!important;font-weight:700;font-size:.9rem;text-decoration:none}
+.gp-wkc:first-child .row a{background:linear-gradient(135deg,#E3C25E,#C9A227);color:#1B1606!important}
+.gp-adult{background:linear-gradient(180deg,#F2F7F8,#fff)}
+.gp-priv{background:radial-gradient(800px 400px at 90% 0%,rgba(201,162,39,.14),transparent 60%),linear-gradient(160deg,#061E2F,#0A3550);color:#fff}
+.gp-priv .h2{color:#fff}.gp-priv .sub{color:rgba(255,255,255,.78)}.gp-priv .eye{color:var(--gold-l)}
+.gp-priv .pill{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.8)}.gp-priv .pill b{color:var(--gold-l)}
+.gp-priv .gp-o{border:1px solid rgba(255,255,255,.1)}
+.gp-priv .note{color:rgba(255,255,255,.7)}.gp-priv .note a{color:var(--gold-l)}
+/* Qualität */
+.gp-q .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+.gp-q img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px;border:6px solid #fff;box-shadow:0 20px 50px rgba(7,42,64,.18);display:block}
+.gp-q ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gp-q li{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.45;color:var(--mut)}
+.gp-q li b{display:block;color:var(--navy)}
+/* Team */
+.gp-team{background:var(--ivory)}
+.gp-team .grid{display:grid;grid-template-columns:1fr;max-width:640px;gap:20px;margin:36px auto 0}
+.gp-team .p{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.gp-team .p img,.gp-team .p .ph{width:120px;height:150px;object-fit:cover;border-radius:16px;display:block}
+.gp-team .p .ph{display:grid;place-items:center;background:linear-gradient(160deg,#0A3550,#0E6F78);color:var(--gold-l);font-size:2.4rem;font-weight:800}
+.gp-team small{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+.gp-team h3{font-size:1.15rem;color:var(--navy);margin:4px 0 8px}
+.gp-team p{font-size:.92rem;line-height:1.6;color:var(--mut)}
+/* Ablauf */
+.gp-how ol{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.gp-how li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 20px;counter-increment:s}
+.gp-how li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-l);font-weight:800;margin-bottom:14px}
+.gp-how h3{font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+.gp-how p{font-size:.92rem;line-height:1.6;color:var(--mut)}
+.gp-how .safe{margin-top:22px;display:flex;gap:16px;align-items:center;border-radius:20px;padding:18px 22px;background:#F2F8F8;border:1px solid #CFE4E5;font-size:.95rem;line-height:1.55;color:var(--ink)}
+.gp-how .safe b{color:var(--navy)}
+/* Reviews */
+.gp-rev{background:var(--ivory)}
+.gp-rev .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gp-rev .score{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:.9rem;color:var(--mut)}
+.gp-rev .score b{font-size:1.6rem;color:var(--navy)}.gp-rev .stars{color:#E2A400;letter-spacing:2px}
+.gp-rev .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.gp-rev figure{margin:0;border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+.gp-rev figure p{font-size:.97rem;line-height:1.6}
+.gp-rev figcaption{margin-top:14px;font-size:.85rem;color:var(--mut)}.gp-rev figcaption b{color:var(--navy)}
+/* Anmeldung: altes Formular im neuen Rahmen */
+.gp-book{background:linear-gradient(180deg,#F2F7F8,#fff)}
+.gp-book #anmeldung{padding:0!important;background:none!important}
+.gp-book #anmeldung>.w>h2{display:none}
+.gp-book .gk-form{max-width:780px;margin:30px auto 0;border:1px solid rgba(201,162,39,.45)!important;border-radius:26px!important;box-shadow:0 24px 60px rgba(7,42,64,.12)!important;background:#fff!important}
+.gp-book .gk-btn,.gp-book #gkSubmit{background:linear-gradient(135deg,#E3C25E,#C9A227)!important;color:#1B1606!important;box-shadow:0 10px 28px rgba(201,162,39,.3)!important}
+.gp-book .bk-note{margin-top:14px;text-align:center;font-size:.88rem;color:var(--mut)}.gp-book .bk-note a{color:var(--sea);font-weight:700}
+.gp-book .gk-mtabs button.on[data-main=kids],.gp-book .gk-mtabs button.on[data-main=ad]{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(7,42,64,.25)}
+.gp-book .gk-opt:has(input:checked){border-color:var(--gold);background:#FFFBEF}
+.gp-book .gk-opt input{accent-color:#9A7A10}
+/* Ort */
+.gp-loc .g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.gp-loc .card{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff}
+.gp-loc .card h3{font-size:1.15rem;color:var(--navy);margin-bottom:8px}
+.gp-loc .card p{color:var(--mut);line-height:1.6;font-size:.95rem}
+.gp-loc .card a{display:inline-block;margin-top:12px;color:var(--sea);font-weight:700;text-decoration:none}
+.gp-loc ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.gp-loc li{background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;color:var(--navy);font-weight:600}
+/* FAQ */
+.gp-faq{background:var(--ivory)}
+.gp-faq .list{max-width:780px;margin:32px auto 0}
+.gp-faq details{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fff;box-shadow:none}
+.gp-faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;color:var(--navy);position:relative}
+.gp-faq summary::-webkit-details-marker{display:none}
+.gp-faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--gold)}
+.gp-faq details[open] summary::after{content:"–"}
+.gp-faq details p{padding:0 20px 18px;line-height:1.65;color:var(--mut);font-size:.95rem}
+.gp-faq details a{color:var(--sea);font-weight:600}
+.gp-end{background:radial-gradient(800px 400px at 50% 0%,rgba(201,162,39,.18),transparent 60%),linear-gradient(160deg,#061E2F,#0A3550);color:#fff;text-align:center}
+.gp-end .h2{color:#fff}.gp-end .sub{color:rgba(255,255,255,.78);margin:0 auto 28px}
+.gp-end .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.gp-end .small{margin-top:22px;font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.7}.gp-end .small a{color:var(--gold-l)}
+@media(max-width:1000px){
+ .gp-hero .g,.gp-q .g,.gp-loc .g{grid-template-columns:1fr;gap:36px}
+ .gp-how ol{grid-template-columns:1fr 1fr}
+ .gp-rev .grid,.gp-team .grid{grid-template-columns:1fr}
+ .gp-blk .head{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .gp .sec{padding:56px 0}
+ .gp section.gp-hero{padding:24px 0 48px}
+ .gp-hero .facts{grid-template-columns:1fr 1fr}
+ .gp-hero .ctas{display:none}
+ .gp-hero .lead{font-size:1rem;margin-bottom:22px}
+ .gp-hero h1{font-size:2rem}
+ .gp-hero .eye{font-size:.66rem;letter-spacing:.12em}
+ .gp-ch{padding:20px}
+ .gp-grid,.gp-wks,.gp-q ul{grid-template-columns:1fr}
+ .gp-how ol{grid-template-columns:1fr;gap:10px;margin-top:28px}.gp-how li{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:16px}.gp-how li::before{grid-row:1/3;margin:0}
+ .gp-team .p{grid-template-columns:84px 1fr;gap:14px;padding:16px}.gp-team .p img,.gp-team .p .ph{width:84px;height:105px}
+ .gp-q li{padding:12px 14px}
+ .gp-wkc{padding:18px}.gp-wkc .price b{font-size:1.5rem}.gp-wkc .row a{padding:10px 14px}
+}
+.gp-bar{display:none}
+@media(max-width:760px){.gp-bar{position:fixed;left:0;right:0;bottom:0;z-index:9991;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(6,30,47,.96);box-shadow:0 -8px 24px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s}
+ .gp-bar.on{transform:none}
+ .gp-bar a{flex:1;text-align:center;padding:13px 10px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none!important}
+ .gp-bar .p{background:linear-gradient(135deg,#E3C25E,#C9A227);color:#1B1606!important}
+ .gp-bar .wa{flex:0 0 52px;display:grid;place-items:center;padding:0;background:#25D366;color:#06361B!important}
+ .gp .gp-end{padding-bottom:110px}
+ .mo-apppill{display:none!important}}
+@media(prefers-reduced-motion:reduce){.gp *,.gp-bar{transition:none!important}}
+</style>
+<div class="gp">
+
+<section class="gp-hero" id="start"><div class="w">
+ <div class="top"><span class="eye">New from February 2027 · Gratkorn indoor pool</span>
+  <span class="lang" role="group" aria-label="Sprache / Language"><a href="https://schwimmschulemo.at/schwimmkurse-gratkorn/" hreflang="de" lang="de">DE</a><a href="https://schwimmschulemo.at/swimming-lessons-gratkorn/" hreflang="en" lang="en" class="on" aria-current="true">EN</a></span></div>
+ <div class="g">
+ <div>
+  <h1>Swimming lessons in Gratkorn – <em>for kids and adults</em></h1>
+  <p class="lead">Small groups of max. 5 kids and evening courses for adults. The pool is reserved just for us during the courses – calm, no spectators, pool entry included.</p>
+  <div class="ctas">
+   <a class="btn gold" href="#kurse" data-cta="gken_hero_kurse">All courses &amp; dates ↓</a>
+   <a class="btn ghost" href="#anmeldung" data-cta="gken_hero_anmeldung">Secure a place</a>
+  </div>
+ </div>
+ <div class="gp-ch">
+  <h2>Which course fits?</h2>
+  <p>Choose who is swimming – you jump straight to the right offer.</p>
+  <a href="#kurse" data-cta="gken_ch_kids"><b>Child from 5 years</b><small>Holiday group · 5 × 50 min · max. 5 kids</small><span>€129 →</span></a>
+  <a href="#erwachsene" data-cta="gken_ch_adults"><b>Adults</b><small>Thursday evening · 10 × 50 min · from 4 March</small><span>€219 →</span></a>
+  <p class="cap">All group prices include pool entry. Early-bird prices until 15 Jan / 20 Feb 2027.</p>
+ </div>
+ </div>
+ <ul class="facts">
+  <li><b>★ 4.9</b><span>36 Google reviews</span></li>
+  <li><b>500+</b><span>families &amp; adults</span></li>
+  <li><b>max. 5</b><span>kids per group</span></li>
+  <li><b>Pool just for us</b><span>entry included</span></li>
+ </ul>
+</div></section>
+
+<section class="gp-blk sec" id="kurse"><div class="w">
+ <div class="head">
+  <div><span class="eye">Kids from 5 · holiday intensive week</span><h2 class="h2">5 days in a row – and your child swims with more confidence</h2><p class="sub">In the semester and Easter holidays, 50 minutes every day – so nothing gets forgotten. Two groups by level, so every child is challenged just right.</p></div>
+  <span class="pill"><b>max. 5</b> kids per group</span>
+ </div>
+ <div class="gp-wks">
+ <div class="gp-wkc"><div class="top"><div><small>Semester break</small><h3>Mon 15 – Fri 19 Feb 2027</h3></div><div class="price"><b>€129</b><s>€149</s></div></div>
+  <p class="early">Early-bird price until 15 Jan 2027 · 5 days × 50 min · entry incl.</p>
+   <div class="row"><div><b>Group 1 · Beginners</b><span>11:30 – 12:20</span><small>Also with fear of water on the face</small></div><a href="#anmeldung" data-gkpick="gk-kids-sem-1" data-cta="gken_kids_sem1">Secure a place</a></div>
+   <div class="row"><div><b>Group 2 · Advanced</b><span>12:30 – 13:20</span><small>Can already swim a few metres</small></div><a href="#anmeldung" data-gkpick="gk-kids-sem-2" data-cta="gken_kids_sem2">Secure a place</a></div>
+ </div>
+ <div class="gp-wkc"><div class="top"><div><small>Easter holidays</small><h3>Mon 22 – Fri 26 Mar 2027</h3></div><div class="price"><b>€129</b><s>€149</s></div></div>
+  <p class="early">Early-bird price until 20 Feb 2027 · 5 days × 50 min · entry incl.</p>
+   <div class="row"><div><b>Group 1 · Beginners</b><span>09:00 – 09:50</span><small>Also with fear of water on the face</small></div><a href="#anmeldung" data-gkpick="gk-kids-ost-1" data-cta="gken_kids_ost1">Secure a place</a></div>
+   <div class="row"><div><b>Group 2 · Advanced</b><span>10:00 – 10:50</span><small>Can already swim a few metres</small></div><a href="#anmeldung" data-gkpick="gk-kids-ost-2" data-cta="gken_kids_ost2">Secure a place</a></div>
+ </div>
+ </div>
+ <p class="note">Siblings: −€15 for each additional child at the regular price (not combined with the early-bird price).</p>
+</div></section>
+
+<section class="gp-blk gp-adult sec" id="erwachsene"><div class="w">
+ <div class="head">
+  <div><span class="eye">Adults · Thursday evening</span><h2 class="h2">Finally swim relaxed – or learn proper front crawl</h2><p class="sub">10 weeks, 50 minutes every Thursday, from 4 March 2027. Dates: 4, 11, 18 March, 1, 8, 15, 22, 29 April, 6 and 13 May (no lesson on 25 March, Easter holidays).</p></div>
+  <span class="pill"><b>6–8</b> people per group</span>
+ </div>
+ <div class="gp-grid" style="margin-top:30px">
+  <div class="gp-o feat"><span class="tag">17:30 – 18:20 · max. 6 people</span><h4>Learn to swim</h4>
+   <div class="price"><b>€219</b><s>€249</s></div><span class="early">Early-bird price until 20 Feb 2027 · entry incl.</span>
+   <ul><li>For beginners – also with fear of water</li><li>Feel safe in deep water, breathe calmly</li><li>No spectators, at your own pace</li></ul>
+   <a href="#anmeldung" data-gkpick="gk-adult-beg" data-cta="gken_adult_beg">Secure a place</a>
+   <p class="mini">Want to try first? Only the first 5 dates (4 Mar – 8 Apr): €129 (then €149).</p></div>
+  <div class="gp-o"><span class="tag">18:30 – 19:20 · max. 8 people</span><h4>Learn front crawl</h4>
+   <div class="price"><b>€219</b><s>€249</s></div><span class="early">Early-bird price until 20 Feb 2027 · entry incl.</span>
+   <ul><li>You can swim and want to learn front crawl</li><li>Side breathing, kick, body position</li><li>More stamina with less effort</li></ul>
+   <a href="#anmeldung" data-gkpick="gk-adult-crawl" data-cta="gken_adult_crawl">Secure a place</a>
+   <p class="mini">Want to try first? Only the first 5 dates (4 Mar – 8 Apr): €129 (then €149).</p></div>
+ </div>
+</div></section>
+
+<section class="gp-q sec" id="qualitaet"><div class="w g" style="grid-template-columns:1fr;max-width:820px">
+ <div>
+  <span class="eye">What you get with us</span>
+  <h2 class="h2">Quality you can see after every lesson</h2>
+  <p class="sub">Every lesson has a clear goal. At the end, your child (or you) can do something that was not possible before.</p>
+  <ul>
+   <li><b>Nobody waits at the edge</b>Max. 5 kids or 6–8 adults per group.</li>
+   <li><b>Progress in the app</b>After every lesson you see what was practised and achieved.</li>
+   <li><b>Your personal tip</b>A concrete tip on what to work on next.</li>
+   <li><b>Stickers, medals, certificate</b>Bronze · silver · gold for every phase and a certificate with the name at the end.</li>
+   <li><b>The pool just for us</b>Calm, no spectators – pool entry is included in the group price.</li>
+   <li><b>Start guarantee</b>If a group does not take place, you get the full amount back.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="gp-team sec" id="team"><div class="w">
+ <div class="c"><span class="eye">Your coach in Gratkorn</span><h2 class="h2">A method you can see</h2><p class="sub">All courses follow Coach Mo’s learning plan: same goals, same medals, same progress in the app.</p></div>
+ <div class="grid">
+  <div class="p"><img loading="lazy" decoding="async" src="https://schwimmschulemo.at/wp-content/uploads/2026/11/coach-mo-portrait.avif" alt="Coach Mo – Mohanad Al-Karajeh, swimming teacher" width="320" height="400">
+   <div><small>Course concept &amp; lead</small><h3>Coach Mo – Mohanad Al-Karajeh, BSc</h3><p>Sports scientist with more than 10 years of experience. Patient, empathetic and methodical – also with fear of water. Autism Swim certified. Speaks English and German.</p></div></div>
+ </div>
+</div></section>
+
+<section class="gp-how sec" id="ablauf"><div class="w">
+ <div class="c"><span class="eye">How it works</span><h2 class="h2">From registration to certificate</h2><p class="sub">No phone call, no uncertainty – you know in advance what to expect.</p></div>
+ <ol>
+  <li><h3>Choose a place &amp; pay</h3><p>Online by card, EPS, Apple Pay or Google Pay. The confirmation arrives by email right away.</p></li>
+  <li><h3>Arrive 10 minutes early</h3><p>Time to change. Only participants and teachers are allowed in the pool area – parents wait outside.</p></li>
+  <li><h3>Every lesson has a goal</h3><p>Small steps you can see. A sticker for every exercise mastered.</p></li>
+  <li><h3>Medal, certificate, next step</h3><p>At the end a certificate and a tip on how to continue – in Gratkorn or Graz.</p></li>
+ </ol>
+ <div class="safe"><span aria-hidden="true" style="font-size:1.4rem">🛡️</span><p><b>Your place is safe:</b> group full? Then we open a parallel group at the same time. That one full too? Then you join the waiting list for free and only pay once your place is confirmed. Every group runs with 4 or more participants – otherwise you get the full amount back.</p></div>
+</div></section>
+
+<section class="gp-rev sec" id="bewertungen"><div class="w">
+ <div class="head">
+  <div><span class="eye">Google reviews</span><h2 class="h2">What families say about Schwimmschule Mo</h2></div>
+  <div class="score"><b>4.9</b><div><span class="stars">★★★★★</span><br>36 reviews on Google</div></div>
+ </div>
+ <div class="grid">
+  <figure><span class="stars">★★★★★</span><p>“Super nice swimming teacher. My child was a total beginner and managed to swim a bit alone within 5 days. The next course is already booked!”</p><figcaption><b>Sabrina H.</b> · Google · translated from German</figcaption></figure>
+  <figure><span class="stars">★★★★★</span><p>“Mo looked after our kids wonderfully! From the first moment we felt completely safe and comfortable. The kids looked forward to the swimming course every day.”</p><figcaption><b>Bianca E.</b> · Google · translated from German</figcaption></figure>
+  <figure><span class="stars">★★★★★</span><p>“Highly recommended! Mo is patient, competent and friendly and teaches the kids swimming techniques in no time.”</p><figcaption><b>Lisa H.</b> · Google · translated from German</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="gp-book sec" id="platz"><div class="w">
+ <div class="c"><span class="eye">Group course registration</span><h2 class="h2">Secure your place now</h2><p class="sub">Choose a course, enter your details, pay online – done.</p></div>
+<!--GK-FORM-->
+ <p class="bk-note">Questions first? <a href="https://wa.me/436705060018" data-cta="gken_book_whatsapp">Message Mo on WhatsApp</a> · 0670 506 00 18 · English is fine</p>
+</div></section>
+
+<section class="gp-loc sec" id="umgebung"><div class="w g">
+ <div>
+  <span class="eye">Location</span>
+  <h2 class="h2">Swimming lessons for Gratkorn and the area</h2>
+  <p class="sub">Our courses take place at the Gratkorn indoor pool. You save the drive into Graz and swim in small groups – max. 5 kids or 6–8 adults. Families and adults join us from:</p>
+  <ul><li>Gratkorn</li><li>Gratwein-Straßengel</li><li>Judendorf-Straßengel</li><li>Eisbach-Rein</li><li>Deutschfeistritz</li><li>Peggau</li><li>Frohnleiten</li><li>Übelbach</li><li>Stattegg</li><li>Semriach</li><li>Stiwoll</li><li>Thal</li><li>Graz-Andritz</li><li>Graz-Gösting</li></ul>
+ </div>
+ <div class="card"><h3>Hallenbad Gratkorn</h3><p>Kindergartenweg 3, 8101 Gratkorn<br>Reserved just for us during our courses.</p>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Hallenbad+Gratkorn+Kindergartenweg+3+8101+Gratkorn" target="_blank" rel="noopener" data-cta="gken_maps">Directions in Google Maps →</a></div>
+</div></section>
+
+<section class="gp-faq sec" id="faq"><div class="w">
+ <div class="c"><span class="eye">Frequently asked questions</span><h2 class="h2">Good to know</h2></div>
+ <div class="list">
+  <details><summary>Are the lessons in English?</summary><p>The group courses are taught mainly in German. Coach Mo speaks English, so kids and adults who speak English get explanations in English too – just tell us in the note field when you register.</p></details>
+  <details><summary>Can I cancel?</summary><p>Yes: free of charge up to 7 days before the course starts. Less than 7 days before the start, 50 % of the course price is charged; from the first course day no refund is possible. If you or your child are ill, you can pass the place on to someone else free of charge. If a group does not take place (fewer than 4 participants), you get the full amount back.</p></details>
+  <details><summary>Can parents watch?</summary><p>Only participants and teachers are allowed in the pool area – parents and companions please wait outside. This way the kids can focus fully on the water. Please arrive 10 minutes early to change.</p></details>
+  <details><summary>Where does the course take place?</summary><p>At the Gratkorn indoor pool (Hallenbad Gratkorn), Kindergartenweg 3, 8101 Gratkorn. During the course the pool is reserved just for our group – for group courses pool entry is included in the price.</p></details>
+  <details><summary>What if my child gets sick?</summary><p>If your child is ill before the course starts, you can pass the place on to someone else free of charge. Single lessons missed during a group course unfortunately cannot be made up.</p></details>
+  <details><summary>My child is not 5 years old yet.</summary><p>The group courses in Gratkorn start at age 5. For younger children from 3 there are <a href="/english/#courses">private lessons with Coach Mo at Bad zur Sonne in Graz</a> – fully in English.</p></details>
+  <details><summary>Who teaches?</summary><p>Coach Mo (Mohanad Al-Karajeh, BSc, sports scientist with more than 10 years of experience) teaches the groups himself. If a group is full, a parallel group starts with an experienced teacher from Mo’s team – following Mo’s learning plan, with Mo in the pool at the same time.</p></details>
+ </div>
+</div></section>
+
+<section class="gp-end sec"><div class="w">
+ <h2 class="h2">Ready for Gratkorn?</h2>
+ <p class="sub">Max. 5 kids per group – early-bird prices until 15 Jan (semester break) and 20 Feb 2027.</p>
+ <div class="ctas">
+  <a class="btn gold" href="#kurse" data-cta="gken_end_kurse">Choose a course</a>
+  <a class="btn ghost" href="https://wa.me/436705060018" data-cta="gken_end_whatsapp">WhatsApp: 0670 506 00 18</a>
+ </div>
+ <p class="small">Hallenbad Gratkorn, Kindergartenweg 3, 8101 Gratkorn · <a href="mailto:info@schwimmschulemo.at">info@schwimmschulemo.at</a> · <a href="/english/">Lessons in Graz (Bad zur Sonne)</a></p>
+</div></section>
+
+</div>
+<div class="gp-bar" id="gpBar"><a class="p" href="#kurse" data-cta="gken_bar_kurse">See courses from €129</a><a class="wa" href="https://wa.me/436705060018" data-cta="gken_bar_whatsapp" aria-label="WhatsApp Mo"><svg width="24" height="24" viewBox="0 0 24 24" fill="#06361B" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c.7.3 1.3.5 1.8.6a4.3 4.3 0 0 0 2 .1 3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a></div>
+<script>
+/* Show sticky bar only after the hero */
+(function(){var b=document.getElementById('gpBar'),h=document.getElementById('start');if(!b||!h||!('IntersectionObserver'in window)){if(b)b.classList.add('on');return}
+new IntersectionObserver(function(e){b.classList.toggle('on',!e[0].isIntersecting)}).observe(h)})();
+/* GA4/Meta: send clicks on [data-cta] as events */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.gp [data-cta],.gp-bar [data-cta]');if(!a)return;var n=a.getAttribute('data-cta');
+if(typeof gtag==='function')gtag('event','cta_click',{cta:n,page:'gratkorn_en'});
+if(typeof fbq==='function'&&/kids|adult|priv/.test(n))fbq('trackCustom','GratkornCourseClick',{cta:n,lang:'en'});});
+</script>
+<script type="application/ld+json" id="smo-gk-en-schema">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[
+{"@type":"Question","name":"Are the lessons in English?","acceptedAnswer":{"@type":"Answer","text":"The group courses are taught mainly in German. Coach Mo speaks English, so English-speaking kids and adults get explanations in English too."}},
+{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Free of charge up to 7 days before the course starts. Less than 7 days before the start, 50 % of the course price is charged; from the first course day no refund is possible. If a group does not take place, you get the full amount back."}},
+{"@type":"Question","name":"Where does the course take place?","acceptedAnswer":{"@type":"Answer","text":"At the Gratkorn indoor pool (Hallenbad Gratkorn), Kindergartenweg 3, 8101 Gratkorn. Pool entry is included in group course prices."}},
+{"@type":"Question","name":"My child is not 5 years old yet.","acceptedAnswer":{"@type":"Answer","text":"The group courses in Gratkorn start at age 5. For younger children from 3 there are private lessons with Coach Mo at Bad zur Sonne in Graz."}},
+{"@type":"Question","name":"Who teaches?","acceptedAnswer":{"@type":"Answer","text":"Coach Mo (Mohanad Al-Karajeh, BSc) teaches the groups himself. If a group is full, a parallel group starts with an experienced teacher from Mo's team, following Mo's learning plan."}}]}</script>
