@@ -130,6 +130,12 @@ if(kids){var par=document.querySelector('.mo-kids-page');if(!par)return;
 function openHash(){var h=location.hash&&document.getElementById(location.hash.slice(1));if(!h)return;var d=h.closest('details.bb-more');if(d&&!d.open){d.open=true;h.scrollIntoView();}}
 window.addEventListener('hashchange',openHash);openHash();
 }catch(e){}})();
+(function(){try{
+// "Nächste Kurse" box (site snippet "Kurs-Tabelle Startseite"): kids only = Graz + Gratkorn tabs, no adults tab
+var pc=document.querySelector('.hm-hero .pc');if(!pc||!(document.body.classList.contains('page-id-42329')||location.pathname==='/'))return;
+function fix(){var a=pc.querySelector('.smo-ct .tab[data-w="adults"]');if(a)a.remove();var k=pc.querySelector('.smo-ct .tab[data-w="kids"]');if(k&&k.textContent!=='Graz')k.textContent='Graz';var h=pc.querySelector('.smo-ct h3');if(h&&h.textContent!=='Nächste Kinderkurse')h.textContent='Nächste Kinderkurse';}
+fix();new MutationObserver(fix).observe(pc,{childList:true,subtree:true});
+}catch(e){}})();
 </script>
 BLUBBIJS;
 }, 99 );
