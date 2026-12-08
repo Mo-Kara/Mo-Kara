@@ -156,13 +156,17 @@ add_action( 'wp_head', function () {
 #angebote .o.bb-flip{cursor:pointer}
 #angebote .o.bb-flip:not(.on) .bb-b,#angebote .o.bb-flip.on .bb-f{pointer-events:none}
 
-/* Kinderseite Hero: Fortschrittsplan (Beispiel aus der Eltern-App) */
-.kd-hero .pc{background:#fff!important;border:0!important;border-radius:32px!important;box-shadow:0 14px 0 rgba(14,58,91,.18)!important;color:#0E3A5B!important;transform:rotate(1.5deg)}
-.kd-hero .pc .top b{font-family:Fredoka,Nunito,sans-serif!important;color:#0E3A5B!important}
-.kd-hero .pc .bar{background:#E3F7FA!important;border-radius:99px!important}.kd-hero .pc .bar i{background:linear-gradient(90deg,#12B5CB,#FFC83D)!important;border-radius:99px!important}
-.kd-hero .pc .st span{border-radius:50%!important}.kd-hero .pc .st span.on{background:#FFC83D!important;color:#0E3A5B!important;border-color:#FFC83D!important}
-.kd-hero .pc .note{background:#FFF6D6!important;border:0!important;border-radius:18px!important;color:#0E3A5B!important}
-.kd-hero .pc .next b{color:#FF6F59!important}
+/* Kinderseite Hero: echte Eltern-App-Ansicht (Beispieldaten) im Handy-Rahmen */
+.kd-hero .pc.bb-phone{background:#0E3A5B!important;border:0!important;border-radius:44px!important;padding:12px!important;box-shadow:0 16px 0 rgba(14,58,91,.25)!important;max-width:320px!important;width:100%;margin:0 auto!important;transform:rotate(2deg);position:relative}
+.kd-hero .bb-phone:before{content:"";position:absolute;top:20px;left:50%;width:84px;height:20px;margin-left:-42px;background:#0E3A5B;border-radius:12px;z-index:2}
+.kd-hero .bb-scr{height:560px;overflow-y:auto;border-radius:34px;background:#fff;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kd-hero .bb-scr::-webkit-scrollbar{display:none}
+.kd-hero .bb-scr img{display:block;width:100%!important;height:auto!important;max-width:none!important;animation:bbPan 28s ease-in-out 1.5s infinite alternate}
+.kd-hero .bb-scr:hover img,.kd-hero .bb-scr:focus img,.kd-hero .bb-scr:active img{animation-play-state:paused}
+@keyframes bbPan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 560px))}}
+@media (prefers-reduced-motion:reduce){.kd-hero .bb-scr img{animation:none}}
+.kd-hero .bb-phone figcaption{color:#fff;text-align:center;font:700 .78rem Nunito,system-ui,sans-serif;padding:10px 6px 4px;opacity:.9}
+@media(max-width:700px){.kd-hero .bb-scr{height:460px}@keyframes bbPan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 460px))}}}
 </style>
 BLUBBICSS;
 }, 99 );
