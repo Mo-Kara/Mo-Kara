@@ -63,7 +63,7 @@
 :is(.hm-care,.kd-care) .box{border:2px solid #CDEFF5!important;border-radius:28px!important;background:#F2FBFD!important}
 @media(max-width:640px){.bb-hero{gap:8px;margin-bottom:12px}.bb-hero svg{width:78px}:is(.hm,.kd) .bb-say{font-size:.86rem;padding:9px 12px;border-radius:18px;max-width:240px}:is(.hm-hero,.kd-hero) .eye{font-size:.66rem;padding:6px 12px}:is(.hm-hero,.kd-hero){padding-top:28px!important}}
 /* Kurz-Version (Mo 08.12. 23:47): Kurse + Buchen zuerst, lange Texte in "Mehr über Mo …" */
-:is(.hm-hero,.kd-hero) .lead,.kd-hero .pc{display:none!important}
+.kd-hero .pc{display:none!important}:is(.hm-hero,.kd-hero) .lead{font-size:1.15rem!important;max-width:34em}
 .bb-more{margin:0;background:#F2FBFD}
 .bb-more>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;padding:26px 20px}
 .bb-more>summary::-webkit-details-marker{display:none}
