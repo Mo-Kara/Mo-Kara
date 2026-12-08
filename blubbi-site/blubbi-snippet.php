@@ -80,7 +80,7 @@ add_action( 'wp_head', function () {
 .bb-more>summary:focus-visible span{outline:3px solid #12B5CB;outline-offset:3px}
 /* Noch weniger Text (Mo 08.12. 23:50) */
 :is(.hm-off,.kd-off) .o>p,:is(.hm-off,.kd-off) .o>.note,.hm-who a p,:is(.hm-end,.kd-end) .sub,.kd-off .c .sub,.pricing .section-sub,.course-panel .cp-info>p,.kd-wx p,.mo-appband .mo-lead,.mo-appband .mo-phone,.mo-footer .ft-tag{display:none!important}
-:is(.hm-rev,.kd-rev) figure:nth-of-type(n+3){display:none!important}
+
 :is(.hm-rev,.kd-rev) figure p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* Footer im Blubbi-Stil */
 .mo-footer{--navy:#0F8FB0;--navy-deep:#0E3A5B;--coral:#FFC83D;--txt:rgba(255,255,255,.92);--txt-dim:rgba(255,255,255,.75);background:linear-gradient(180deg,#0F8FB0 0%,#0E3A5B 75%)!important;font-family:'Nunito',system-ui,sans-serif!important}
@@ -125,6 +125,33 @@ add_action( 'wp_head', function () {
 #angebote .o.feat{--obg:#FFC83D}#angebote .o:has(a[data-cta$="_sonntag"]){--obg:#FFE3DC}#angebote .o:has(a[data-cta$="_semester"]){--obg:#12B5CB}
 #angebote .o:has(a[data-cta$="_intensiv"]){--obg:#0E3A5B}#angebote .o:has(a[data-cta$="_flex"]){--obg:#FFF1C2}#angebote .o:has(a[data-cta$="_winter"]){--obg:#DDF3FF}
 @media (prefers-reduced-motion:reduce){#angebote .bb-in{transition:none}}
+
+/* Bewertungen: 4 pro Reihe */
+:is(.hm-rev,.kd-rev) .grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:16px!important}
+@media(max-width:1000px){:is(.hm-rev,.kd-rev) .grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){:is(.hm-rev,.kd-rev) .grid{grid-template-columns:1fr!important}}
+:is(.hm-rev,.kd-rev) figure{margin:0!important;padding:20px!important}
+:is(.hm-rev,.kd-rev) figure p{-webkit-line-clamp:5!important}
+/* Alters-Karten mit Empfehlung zum Aufklappen */
+.hm-who .row{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:18px!important;align-items:start}
+@media(max-width:700px){.hm-who .row{grid-template-columns:1fr!important}}
+.hm-who .bb-age{border:2px solid #CDEFF5;border-radius:28px;box-shadow:0 10px 0 rgba(14,58,91,.10);background:#fff;overflow:hidden}
+.hm-who .bb-age summary{list-style:none;cursor:pointer;padding:20px 22px;display:block}
+.hm-who .bb-age summary::-webkit-details-marker{display:none}
+.hm-who .bb-age summary:focus-visible{outline:3px solid #0E3A5B;outline-offset:-3px;border-radius:28px}
+.hm-who .bb-age small{display:block;font:800 .72rem Nunito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hm-who .bb-age h3{margin:6px 0!important;color:#0E3A5B!important}
+.hm-who .bb-age .go{font-weight:800;font-size:.92rem}
+.hm-who .bb-age .go i{display:inline-block;font-style:normal;transition:transform .25s}
+.hm-who .bb-age[open] .go i{transform:rotate(180deg)}
+.hm-who .bb-age[open]{border-color:#12B5CB}
+.hm-who .bb-rec{padding:4px 22px 22px;border-top:2px dashed #CDEFF5;margin:0 22px;padding-left:0;padding-right:0;color:#0E3A5B;font:500 .95rem/1.55 Nunito,system-ui,sans-serif}
+.hm-who .bb-rt{display:block;font:700 1.05rem Fredoka,Nunito,sans-serif;margin:14px 0 6px;color:#0F8FB0}
+.hm-who .bb-rec p{margin:0 0 10px!important;display:block!important}
+.hm-who .bb-rec ul{margin:0 0 10px;padding:0;list-style:none}.hm-who .bb-rec li{padding:3px 0 3px 22px;position:relative}.hm-who .bb-rec li:before{content:"🫧";position:absolute;left:0;font-size:.8rem;top:4px}
+.hm-who .bb-hint{background:#FFF6D6;border-radius:14px;padding:10px 12px}
+.hm-who .bb-btn{display:block;text-align:center;margin-top:12px;background:#FFC83D;color:#0E3A5B!important;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:0 5px 0 #E0A21C}
+.hm-who .bb-btn:focus-visible{outline:3px solid #0E3A5B;outline-offset:3px}
 </style>
 BLUBBICSS;
 }, 99 );
