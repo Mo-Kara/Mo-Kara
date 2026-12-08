@@ -49,7 +49,7 @@ var inn=document.createElement('div');inn.className='bb-in';inn.appendChild(f);i
 function set(on,fx){o.classList.toggle('on',on);turn.setAttribute('aria-expanded',on);b.setAttribute('aria-hidden',!on);f.setAttribute('aria-hidden',on);
  f.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?-1:0});b.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?0:-1});if(fx)(on?back:turn).focus({preventScroll:true});}
 turn.addEventListener('click',function(e){e.stopPropagation();set(true,1)});back.addEventListener('click',function(e){e.stopPropagation();set(false,1)});
-o.addEventListener('click',function(e){if(e.target.closest('a'))return;set(!o.classList.contains('on'))});
+o.addEventListener('click',function(e){if(e.target.closest('a')||hov.matches)return;set(!o.classList.contains('on'))});
 o.addEventListener('mouseenter',function(){if(hov.matches)set(true)});o.addEventListener('mouseleave',function(){if(hov.matches)set(false)});});
 function d(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'}
 var today=new Date().toISOString().slice(0,10);
