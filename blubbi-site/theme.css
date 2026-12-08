@@ -71,3 +71,19 @@
 .bb-more>summary span::after{content:"+";font-size:1.4rem;line-height:1;color:#FF6F59}
 .bb-more[open]>summary span::after{content:"–"}
 .bb-more>summary:focus-visible span{outline:3px solid #12B5CB;outline-offset:3px}
+/* Noch weniger Text (Mo 08.12. 23:50) */
+:is(.hm-off,.kd-off) .o>p,:is(.hm-off,.kd-off) .o>.note,.hm-who a p,:is(.hm-end,.kd-end) .sub,.kd-off .c .sub,.pricing .section-sub,.course-panel .cp-info>p,.kd-wx p,.mo-appband .mo-lead,.mo-appband .mo-phone,.mo-footer .ft-tag{display:none!important}
+:is(.hm-rev,.kd-rev) figure:nth-of-type(n+3){display:none!important}
+:is(.hm-rev,.kd-rev) figure p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Footer im Blubbi-Stil */
+.mo-footer{--navy:#0F8FB0;--navy-deep:#0E3A5B;--coral:#FFC83D;--txt:rgba(255,255,255,.92);--txt-dim:rgba(255,255,255,.75);background:linear-gradient(180deg,#0F8FB0 0%,#0E3A5B 75%)!important;font-family:'Nunito',system-ui,sans-serif!important}
+.mo-footer .ft-wave{background:#F2FBFD!important}.mo-footer .ft-wave svg path{fill:#0F8FB0!important}
+.mo-footer :is(h2,.ft-name){font-family:'Fredoka','Nunito',sans-serif!important;color:#FFC83D!important;letter-spacing:0!important}
+.mo-footer .ft-name span{color:#FF6F59!important}
+.mo-footer .ft-logo-badge{border-radius:24px!important;box-shadow:0 6px 0 rgba(14,58,91,.35)}
+.mo-footer .ft-contact a,.mo-footer .ft-chips span,.mo-footer .ft-top{border-radius:22px!important;background:rgba(255,255,255,.12)!important;border:2px solid rgba(255,255,255,.18)!important}
+.mo-footer .ft-ci:not(.wa){background:#FFC83D!important;color:#0E3A5B!important}
+.mo-footer .ft-top:hover{background:#FFC83D!important;color:#0E3A5B!important}
+.bb-foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 20px 0;position:relative;z-index:1}
+.bb-foot svg{width:84px;height:auto;animation:bbSwim 3.2s ease-in-out infinite}
+.bb-foot p{margin:0;background:#fff;color:#0E3A5B;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;padding:10px 16px;border-radius:20px;box-shadow:0 6px 0 rgba(14,58,91,.25)}

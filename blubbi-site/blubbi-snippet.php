@@ -79,6 +79,22 @@ add_action( 'wp_head', function () {
 .bb-more>summary span::after{content:"+";font-size:1.4rem;line-height:1;color:#FF6F59}
 .bb-more[open]>summary span::after{content:"–"}
 .bb-more>summary:focus-visible span{outline:3px solid #12B5CB;outline-offset:3px}
+/* Noch weniger Text (Mo 08.12. 23:50) */
+:is(.hm-off,.kd-off) .o>p,:is(.hm-off,.kd-off) .o>.note,.hm-who a p,:is(.hm-end,.kd-end) .sub,.kd-off .c .sub,.pricing .section-sub,.course-panel .cp-info>p,.kd-wx p,.mo-appband .mo-lead,.mo-appband .mo-phone,.mo-footer .ft-tag{display:none!important}
+:is(.hm-rev,.kd-rev) figure:nth-of-type(n+3){display:none!important}
+:is(.hm-rev,.kd-rev) figure p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Footer im Blubbi-Stil */
+.mo-footer{--navy:#0F8FB0;--navy-deep:#0E3A5B;--coral:#FFC83D;--txt:rgba(255,255,255,.92);--txt-dim:rgba(255,255,255,.75);background:linear-gradient(180deg,#0F8FB0 0%,#0E3A5B 75%)!important;font-family:'Nunito',system-ui,sans-serif!important}
+.mo-footer .ft-wave{background:#F2FBFD!important}.mo-footer .ft-wave svg path{fill:#0F8FB0!important}
+.mo-footer :is(h2,.ft-name){font-family:'Fredoka','Nunito',sans-serif!important;color:#FFC83D!important;letter-spacing:0!important}
+.mo-footer .ft-name span{color:#FF6F59!important}
+.mo-footer .ft-logo-badge{border-radius:24px!important;box-shadow:0 6px 0 rgba(14,58,91,.35)}
+.mo-footer .ft-contact a,.mo-footer .ft-chips span,.mo-footer .ft-top{border-radius:22px!important;background:rgba(255,255,255,.12)!important;border:2px solid rgba(255,255,255,.18)!important}
+.mo-footer .ft-ci:not(.wa){background:#FFC83D!important;color:#0E3A5B!important}
+.mo-footer .ft-top:hover{background:#FFC83D!important;color:#0E3A5B!important}
+.bb-foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 20px 0;position:relative;z-index:1}
+.bb-foot svg{width:84px;height:auto;animation:bbSwim 3.2s ease-in-out infinite}
+.bb-foot p{margin:0;background:#fff;color:#0E3A5B;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;padding:10px 16px;border-radius:20px;box-shadow:0 6px 0 rgba(14,58,91,.25)}
 </style>
 BLUBBICSS;
 }, 99 );
@@ -86,13 +102,13 @@ add_action( 'wp_footer', function () {
 	if ( ! ( is_front_page() || is_page( 129 ) ) ) { return; }
 	echo <<<'BLUBBIJS'
 <script id="mo-blubbi-js">
-(function(){try{var p=location.pathname,t;
+(function(){try{var SVGF='<svg width="84" height="67" role="img" aria-hidden="true" viewBox="0 0 400 320" style="overflow:visible"><g transform=""><path d="M70 160 L0 90 Q-8 160 0 230 Z" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><path d="M170 60 Q215 -5 270 45" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><ellipse cx="215" cy="165" rx="160" ry="120" fill="#FF6F59" stroke="#0E3A5B" stroke-width="10"/><path d="M120 120 Q100 165 120 210 M150 110 Q128 165 150 220" stroke="#FF9A85" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="245" rx="38" ry="18" fill="#FFC83D" stroke="#0E3A5B" stroke-width="8" transform="rotate(-20 200 245)"/><path d="M190 105 L370 105" stroke="#0E3A5B" stroke-width="14"/><circle cx="290" cy="130" r="52" fill="#fff" stroke="#0E3A5B" stroke-width="10"/><circle cx="290" cy="130" r="40" fill="#BDF0F7" stroke="#12B5CB" stroke-width="8"/><circle cx="298" cy="135" r="18" fill="#0E3A5B"/><circle cx="305" cy="127" r="6" fill="#fff"/><path d="M300 215 Q340 235 362 200" stroke="#0E3A5B" stroke-width="10" fill="#fff" stroke-linecap="round"/><circle cx="245" cy="200" r="14" fill="#FF9A85"/></g></svg>';var p=location.pathname,t;
 if(p==='/')t='Hallo, ich bin <b>Blubbi</b>! Kommst du mit ins Wasser? Zusammen sammeln wir <b>18 Sticker</b>.';
 else if(/^\/schwimmkurse-kinder-graz\/?$/.test(p))t='Hi, ich bin <b>Blubbi</b>! Mit Mo lernst <b>du</b> schwimmen – Schritt für Schritt, ohne Angst.';
 else return;
 var h=document.querySelector('.hm-hero h1,.kd-hero h1');if(!h||document.querySelector('.bb-hero'))return;
 var d=document.createElement('div');d.className='bb-hero';d.innerHTML='<svg width="120" height="96" role="img" aria-label="Blubbi, der Schwimm-Fisch" viewBox="0 0 400 320" style="overflow:visible"><g transform=""><path d="M70 160 L0 90 Q-8 160 0 230 Z" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><path d="M170 60 Q215 -5 270 45" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><ellipse cx="215" cy="165" rx="160" ry="120" fill="#FF6F59" stroke="#0E3A5B" stroke-width="10"/><path d="M120 120 Q100 165 120 210 M150 110 Q128 165 150 220" stroke="#FF9A85" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="245" rx="38" ry="18" fill="#FFC83D" stroke="#0E3A5B" stroke-width="8" transform="rotate(-20 200 245)"/><path d="M190 105 L370 105" stroke="#0E3A5B" stroke-width="14"/><circle cx="290" cy="130" r="52" fill="#fff" stroke="#0E3A5B" stroke-width="10"/><circle cx="290" cy="130" r="40" fill="#BDF0F7" stroke="#12B5CB" stroke-width="8"/><circle cx="298" cy="135" r="18" fill="#0E3A5B"/><circle cx="305" cy="127" r="6" fill="#fff"/><path d="M300 215 Q340 235 362 200" stroke="#0E3A5B" stroke-width="10" fill="#fff" stroke-linecap="round"/><circle cx="245" cy="200" r="14" fill="#FF9A85"/></g></svg>'+'<p class="bb-say">'+t+'</p>';
-var e=h.previousElementSibling&&h.previousElementSibling.classList.contains('eye')?h.previousElementSibling:h;e.parentNode.insertBefore(d,e);}catch(x){}})();
+var e=h.previousElementSibling&&h.previousElementSibling.classList.contains('eye')?h.previousElementSibling:h;e.parentNode.insertBefore(d,e);var fw=document.querySelector('.mo-footer .ft-wrap');if(fw&&!document.querySelector('.bb-foot')){var f=document.createElement('div');f.className='bb-foot';f.innerHTML=SVGF+'<p>Bis bald im Wasser! 🫧</p>';fw.parentNode.insertBefore(f,fw);}}catch(x){}})();
 (function(){try{
 var p=location.pathname,home=p==='/',kids=/^\/schwimmkurse-kinder-graz\/?$/.test(p);if(!home&&!kids)return;
 if(document.querySelector('.bb-more'))return;
