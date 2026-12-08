@@ -150,7 +150,7 @@ add_action( 'wp_head', function () {
 .hm-who .bb-rec p{margin:0 0 10px!important;display:block!important}
 .hm-who .bb-rec ul{margin:0 0 10px;padding:0;list-style:none}.hm-who .bb-rec li{padding:3px 0 3px 22px;position:relative}.hm-who .bb-rec li:before{content:"🫧";position:absolute;left:0;font-size:.8rem;top:4px}
 .hm-who .bb-hint{background:#FFF6D6;border-radius:14px;padding:10px 12px}
-.hm-who .bb-btn{display:block;text-align:center;margin-top:12px;background:#FFC83D;color:#0E3A5B!important;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:0 5px 0 #E0A21C}
+.hm .hm-who .bb-rec a.bb-btn{display:block!important;text-align:center;margin-top:12px;background:#FFC83D!important;color:#0E3A5B!important;font-weight:800;text-decoration:none;border:0!important;border-radius:999px!important;padding:12px 18px!important;box-shadow:0 5px 0 #E0A21C!important}
 .hm-who .bb-btn:focus-visible{outline:3px solid #0E3A5B;outline-offset:3px}
 </style>
 BLUBBICSS;
