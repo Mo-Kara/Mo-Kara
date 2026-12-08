@@ -157,8 +157,8 @@ add_action( 'wp_head', function () {
 #angebote .o.bb-flip:not(.on) .bb-b,#angebote .o.bb-flip.on .bb-f{pointer-events:none}
 
 /* Kinderseite Hero: echte Eltern-App-Ansicht (Beispieldaten) im Handy-Rahmen */
-.kd-hero .pc.bb-phone{background:#0E3A5B!important;border:0!important;border-radius:44px!important;padding:12px!important;box-shadow:0 16px 0 rgba(14,58,91,.25)!important;max-width:320px!important;width:100%;margin:0 auto!important;transform:rotate(2deg);position:relative}
-.kd-hero .bb-phone:before{content:"";position:absolute;top:20px;left:50%;width:84px;height:20px;margin-left:-42px;background:#0E3A5B;border-radius:12px;z-index:2}
+.kd-hero .pc.bb-phone{background:#0E3A5B!important;border:0!important;border-radius:44px!important;padding:34px 12px 12px!important;box-shadow:0 16px 0 rgba(14,58,91,.25)!important;max-width:320px!important;width:100%;margin:0 auto!important;transform:rotate(2deg);position:relative}
+.kd-hero .bb-phone:before{content:"";position:absolute;top:12px;left:50%;width:70px;height:12px;margin-left:-35px;background:#061F33!important;background:#0E3A5B;border-radius:12px;z-index:2}
 .kd-hero .bb-scr{height:560px;overflow-y:auto;border-radius:34px;background:#fff;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .kd-hero .bb-scr::-webkit-scrollbar{display:none}
 .kd-hero .bb-scr img{display:block;width:100%!important;height:auto!important;max-width:none!important;animation:bbPan 28s ease-in-out 1.5s infinite alternate}
