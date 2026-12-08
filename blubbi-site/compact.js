@@ -31,7 +31,7 @@ fix();new MutationObserver(fix).observe(pc,{childList:true,subtree:true});
 (function(){try{
 // Angebote: Flip-Karten (Vorderseite = Kurz-Info, Rückseite = Regeln + nächste Termine)
 var cards=document.querySelectorAll('#angebote .o');if(!cards.length||document.querySelector('#angebote .bb-in'))return;
-var B={
+var hov=matchMedia('(hover:hover) and (pointer:fine)'),B={
 probe:['Kennenlernen & Level bestimmen','30 Min 35 € · 45 Min 50 €','Einmal pro Familie','Danach wissen Sie, welcher Kurs passt'],
 sonntag:['4 Sonntage hintereinander, immer gleiche Uhrzeit','Fixe Termine – kein Verschieben','Krank? Nachholoption zubuchbar (15 € / 25 €, mit ärztl. Bestätigung)','<b>Nächster Block:</b> <span data-live="sonntag">siehe Kursseite</span>'],
 semester:['<b>12 fixe Dienstage:</b> 30.03.–15.06.2027','Uhrzeit zwischen 14:45 und 19:00 – bleibt für alle Termine gleich','Kein Verschieben, kein Nachholen – Platz weitergeben ist möglich','Anmeldung ab 01.01.2027 · −50 € bis 31.01.'],
@@ -46,9 +46,11 @@ var cta=a.cloneNode(true);cta.setAttribute('tabindex','-1');b.appendChild(cta);
 var back=document.createElement('button');back.type='button';back.className='bb-turn';back.textContent='← zurück';back.setAttribute('tabindex','-1');b.appendChild(back);
 var turn=document.createElement('button');turn.type='button';turn.className='bb-turn';turn.textContent='Details & Termine ↻';turn.setAttribute('aria-controls',id);turn.setAttribute('aria-expanded','false');a.before(turn);
 var inn=document.createElement('div');inn.className='bb-in';inn.appendChild(f);inn.appendChild(b);o.appendChild(inn);o.classList.add('bb-flip');
-function set(on){o.classList.toggle('on',on);turn.setAttribute('aria-expanded',on);b.setAttribute('aria-hidden',!on);f.setAttribute('aria-hidden',on);
- f.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?-1:0});b.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?0:-1});(on?back:turn).focus({preventScroll:true});}
-turn.addEventListener('click',function(){set(true)});back.addEventListener('click',function(){set(false)});});
+function set(on,fx){o.classList.toggle('on',on);turn.setAttribute('aria-expanded',on);b.setAttribute('aria-hidden',!on);f.setAttribute('aria-hidden',on);
+ f.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?-1:0});b.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?0:-1});if(fx)(on?back:turn).focus({preventScroll:true});}
+turn.addEventListener('click',function(e){e.stopPropagation();set(true,1)});back.addEventListener('click',function(e){e.stopPropagation();set(false,1)});
+o.addEventListener('click',function(e){if(e.target.closest('a'))return;set(!o.classList.contains('on'))});
+o.addEventListener('mouseenter',function(){if(hov.matches)set(true)});o.addEventListener('mouseleave',function(){if(hov.matches)set(false)});});
 function d(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'}
 var today=new Date().toISOString().slice(0,10);
 fetch('/wp-json/smo-booking/v1/catalog',{credentials:'omit'}).then(function(r){return r.json()}).then(function(c){(Array.isArray(c)?c:(c.courses||[])).forEach(function(x){
