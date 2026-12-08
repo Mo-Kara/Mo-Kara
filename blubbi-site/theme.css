@@ -166,3 +166,5 @@
 #angebote .o:not(.feat) a[data-cta]{background:#FFC83D!important;color:#0E3A5B!important;box-shadow:0 4px 0 #E0A21C!important}
 #angebote .o:has(a[data-cta$="_intensiv"]) a[data-cta]{background:#FFC83D!important}
 #angebote .o a.bb-learn{display:inline-block!important;background:none!important;box-shadow:none!important;padding:8px 2px 0!important;margin:0!important;color:var(--ot)!important;font-weight:700;font-size:.88rem;text-decoration:underline!important;text-underline-offset:3px;border-radius:0!important;min-width:0}
+
+#angebote .bb-b ul{font-size:.84rem!important;line-height:1.4!important}#angebote .bb-b li{padding:3px 0 3px 22px!important}
