@@ -62,3 +62,12 @@
 :is(.hm-rev,.kd-rev) .score{border:2px solid #CDEFF5!important;border-radius:22px!important;background:#fff!important}
 :is(.hm-care,.kd-care) .box{border:2px solid #CDEFF5!important;border-radius:28px!important;background:#F2FBFD!important}
 @media(max-width:640px){.bb-hero{gap:8px;margin-bottom:12px}.bb-hero svg{width:78px}:is(.hm,.kd) .bb-say{font-size:.86rem;padding:9px 12px;border-radius:18px;max-width:240px}:is(.hm-hero,.kd-hero) .eye{font-size:.66rem;padding:6px 12px}:is(.hm-hero,.kd-hero){padding-top:28px!important}}
+/* Kurz-Version (Mo 08.12. 23:47): Kurse + Buchen zuerst, lange Texte in "Mehr über Mo …" */
+:is(.hm-hero,.kd-hero) .lead,.kd-hero .pc{display:none!important}
+.bb-more{margin:0;background:#F2FBFD}
+.bb-more>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;padding:26px 20px}
+.bb-more>summary::-webkit-details-marker{display:none}
+.bb-more>summary span{display:inline-flex;align-items:center;gap:10px;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:1.05rem;color:#0E3A5B;background:#fff;border:2px solid #CDEFF5;border-radius:999px;padding:14px 24px;box-shadow:0 6px 0 rgba(14,58,91,.10)}
+.bb-more>summary span::after{content:"+";font-size:1.4rem;line-height:1;color:#FF6F59}
+.bb-more[open]>summary span::after{content:"–"}
+.bb-more>summary:focus-visible span{outline:3px solid #12B5CB;outline-offset:3px}

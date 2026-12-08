@@ -1,4 +1,4 @@
-// Blubbi-Stil: Startseite + Kinderseite (Mo 08.12.2026). Nur Optik + Maskottchen im Hero. Undo = Snippet deaktivieren + Cache leeren.
+// Blubbi-Stil + Kurz-Version: Startseite + Kinderseite (Mo 08.12.2026). Optik, Blubbi im Hero, Kurse+Buchen zuerst, lange Texte in "Mehr über Mo …". Texte/Buchung unverändert. Undo = Snippet deaktivieren + Cache leeren.
 // shortcut: Schriften als base64 inline (~92 KB) statt eigener Dateien – keine Google-Server (DSGVO); bei mehr Seiten als Dateien hochladen.
 add_action( 'wp_head', function () {
 	if ( ! ( is_front_page() || is_page( 129 ) ) ) { return; }
@@ -70,6 +70,15 @@ add_action( 'wp_head', function () {
 :is(.hm-rev,.kd-rev) .score{border:2px solid #CDEFF5!important;border-radius:22px!important;background:#fff!important}
 :is(.hm-care,.kd-care) .box{border:2px solid #CDEFF5!important;border-radius:28px!important;background:#F2FBFD!important}
 @media(max-width:640px){.bb-hero{gap:8px;margin-bottom:12px}.bb-hero svg{width:78px}:is(.hm,.kd) .bb-say{font-size:.86rem;padding:9px 12px;border-radius:18px;max-width:240px}:is(.hm-hero,.kd-hero) .eye{font-size:.66rem;padding:6px 12px}:is(.hm-hero,.kd-hero){padding-top:28px!important}}
+/* Kurz-Version (Mo 08.12. 23:47): Kurse + Buchen zuerst, lange Texte in "Mehr über Mo …" */
+:is(.hm-hero,.kd-hero) .lead,.kd-hero .pc{display:none!important}
+.bb-more{margin:0;background:#F2FBFD}
+.bb-more>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;padding:26px 20px}
+.bb-more>summary::-webkit-details-marker{display:none}
+.bb-more>summary span{display:inline-flex;align-items:center;gap:10px;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:1.05rem;color:#0E3A5B;background:#fff;border:2px solid #CDEFF5;border-radius:999px;padding:14px 24px;box-shadow:0 6px 0 rgba(14,58,91,.10)}
+.bb-more>summary span::after{content:"+";font-size:1.4rem;line-height:1;color:#FF6F59}
+.bb-more[open]>summary span::after{content:"–"}
+.bb-more>summary:focus-visible span{outline:3px solid #12B5CB;outline-offset:3px}
 </style>
 BLUBBICSS;
 }, 99 );
@@ -84,6 +93,31 @@ else return;
 var h=document.querySelector('.hm-hero h1,.kd-hero h1');if(!h||document.querySelector('.bb-hero'))return;
 var d=document.createElement('div');d.className='bb-hero';d.innerHTML='<svg width="120" height="96" role="img" aria-label="Blubbi, der Schwimm-Fisch" viewBox="0 0 400 320" style="overflow:visible"><g transform=""><path d="M70 160 L0 90 Q-8 160 0 230 Z" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><path d="M170 60 Q215 -5 270 45" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><ellipse cx="215" cy="165" rx="160" ry="120" fill="#FF6F59" stroke="#0E3A5B" stroke-width="10"/><path d="M120 120 Q100 165 120 210 M150 110 Q128 165 150 220" stroke="#FF9A85" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="245" rx="38" ry="18" fill="#FFC83D" stroke="#0E3A5B" stroke-width="8" transform="rotate(-20 200 245)"/><path d="M190 105 L370 105" stroke="#0E3A5B" stroke-width="14"/><circle cx="290" cy="130" r="52" fill="#fff" stroke="#0E3A5B" stroke-width="10"/><circle cx="290" cy="130" r="40" fill="#BDF0F7" stroke="#12B5CB" stroke-width="8"/><circle cx="298" cy="135" r="18" fill="#0E3A5B"/><circle cx="305" cy="127" r="6" fill="#fff"/><path d="M300 215 Q340 235 362 200" stroke="#0E3A5B" stroke-width="10" fill="#fff" stroke-linecap="round"/><circle cx="245" cy="200" r="14" fill="#FF9A85"/></g></svg>'+'<p class="bb-say">'+t+'</p>';
 var e=h.previousElementSibling&&h.previousElementSibling.classList.contains('eye')?h.previousElementSibling:h;e.parentNode.insertBefore(d,e);}catch(x){}})();
+(function(){try{
+var p=location.pathname,home=p==='/',kids=/^\/schwimmkurse-kinder-graz\/?$/.test(p);if(!home&&!kids)return;
+if(document.querySelector('.bb-more'))return;
+function more(nodes,before){var d=document.createElement('details');d.className='bb-more';
+d.innerHTML='<summary><span>Mehr über Mo, den Schwimm-Weg &amp; häufige Fragen</span></summary>';
+nodes.forEach(function(n){if(n)d.appendChild(n);});before.parentNode.insertBefore(d,before);return d;}
+function kdWrap(list){var k=document.createElement('div');k.className='kd';list.forEach(function(n){if(n)k.appendChild(n);});return k;}
+if(home){var hm=document.querySelector('.hm');if(!hm)return;var q=function(s){return hm.querySelector(':scope > '+s);};
+ var hero=q('.hm-hero'),off=q('.hm-off'),who=q('.hm-who'),rev=q('.hm-rev'),end=q('.hm-end');if(!hero||!off||!end)return;
+ hero.after.apply(hero,[off,who,rev].filter(Boolean));
+ more([q('.hm-path'),q('.hm-mo'),q('.hm-care'),q('.smo'),document.getElementById('hm-rat-slot')],end);}
+if(kids){var par=document.querySelector('.mo-kids-page');if(!par)return;
+ var first=par.querySelector(':scope > .kd'),offKd=(par.querySelector('#angebote')||{}).parentElement,pricing=par.querySelector(':scope > .pricing'),
+ rev=par.querySelector('.kd-rev'),endKd=(par.querySelector('.kd-end')||{}).parentElement;if(!first||!offKd||!endKd)return;
+ var folds=par.querySelectorAll(':scope > details.mo-fold');
+ var textKd=kdWrap([first.querySelector('.kd-fear'),first.querySelector('.kd-age'),first.querySelector('.kd-path')]);
+ var moKd=kdWrap([par.querySelector('.kd-mo'),par.querySelector('.kd-care')]);
+ var revKd=kdWrap([rev]);
+ first.after.apply(first,[offKd,pricing,revKd].filter(Boolean));
+ more([textKd,folds[0],moKd,folds[1],par.querySelector(':scope > .mo-faq')],endKd);}
+// Links auf #faq, #lehrplan usw. öffnen die Box
+function openHash(){var h=location.hash&&document.getElementById(location.hash.slice(1));if(!h)return;var d=h.closest('details.bb-more');if(d&&!d.open){d.open=true;h.scrollIntoView();}}
+window.addEventListener('hashchange',openHash);openHash();
+}catch(e){}})();
+
 </script>
 BLUBBIJS;
 }, 99 );
