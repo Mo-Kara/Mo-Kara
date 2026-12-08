@@ -63,7 +63,7 @@
 :is(.hm-care,.kd-care) .box{border:2px solid #CDEFF5!important;border-radius:28px!important;background:#F2FBFD!important}
 @media(max-width:640px){.bb-hero{gap:8px;margin-bottom:12px}.bb-hero svg{width:78px}:is(.hm,.kd) .bb-say{font-size:.86rem;padding:9px 12px;border-radius:18px;max-width:240px}:is(.hm-hero,.kd-hero) .eye{font-size:.66rem;padding:6px 12px}:is(.hm-hero,.kd-hero){padding-top:28px!important}}
 /* Kurz-Version (Mo 08.12. 23:47): Kurse + Buchen zuerst, lange Texte in "Mehr über Mo …" */
-.kd-hero .pc{display:none!important}:is(.hm-hero,.kd-hero) .lead{font-size:1.15rem!important;max-width:34em}
+:is(.hm-hero,.kd-hero) .lead{font-size:1.15rem!important;max-width:34em}
 .bb-more{margin:0;background:#F2FBFD}
 .bb-more>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;padding:26px 20px}
 .bb-more>summary::-webkit-details-marker{display:none}
@@ -148,3 +148,11 @@
 
 #angebote .o.bb-flip{cursor:pointer}
 #angebote .o.bb-flip:not(.on) .bb-b,#angebote .o.bb-flip.on .bb-f{pointer-events:none}
+
+/* Kinderseite Hero: Fortschrittsplan (Beispiel aus der Eltern-App) */
+.kd-hero .pc{background:#fff!important;border:0!important;border-radius:32px!important;box-shadow:0 14px 0 rgba(14,58,91,.18)!important;color:#0E3A5B!important;transform:rotate(1.5deg)}
+.kd-hero .pc .top b{font-family:Fredoka,Nunito,sans-serif!important;color:#0E3A5B!important}
+.kd-hero .pc .bar{background:#E3F7FA!important;border-radius:99px!important}.kd-hero .pc .bar i{background:linear-gradient(90deg,#12B5CB,#FFC83D)!important;border-radius:99px!important}
+.kd-hero .pc .st span{border-radius:50%!important}.kd-hero .pc .st span.on{background:#FFC83D!important;color:#0E3A5B!important;border-color:#FFC83D!important}
+.kd-hero .pc .note{background:#FFF6D6!important;border:0!important;border-radius:18px!important;color:#0E3A5B!important}
+.kd-hero .pc .next b{color:#FF6F59!important}
