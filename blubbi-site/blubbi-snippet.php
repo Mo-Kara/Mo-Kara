@@ -94,6 +94,21 @@ add_action( 'wp_head', function () {
 .bb-foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 20px 0;position:relative;z-index:1}
 .bb-foot svg{width:84px;height:auto;animation:bbSwim 3.2s ease-in-out infinite}
 .bb-foot p{margin:0;background:#fff;color:#0E3A5B;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;padding:10px 16px;border-radius:20px;box-shadow:0 6px 0 rgba(14,58,91,.25)}
+/* Angebote: farbige Karten statt weiß (Mo 9.12.) */
+#angebote{background:linear-gradient(180deg,#fff 0,#E3F7FA 22%,#C6EEF5 100%)!important}
+#angebote .o{border:0!important;box-shadow:0 10px 0 rgba(14,58,91,.14)!important;padding:26px!important;--ot:#0E3A5B;--oa:#0E3A5B;color:var(--ot)}
+#angebote .o h3,#angebote .o .pr,#angebote .o .pr b{color:var(--ot)!important}
+#angebote .o .tag{color:var(--oa)!important;opacity:.95}
+#angebote .o a{display:inline-block!important;margin-top:auto;align-self:flex-start;background:#fff!important;color:#0E3A5B!important;border-radius:999px!important;padding:11px 18px!important;font-weight:800;text-decoration:none!important;box-shadow:0 4px 0 rgba(14,58,91,.18)!important;border:0!important}
+#angebote .o.feat{background:#FFC83D!important;--oa:#7A4B00}
+#angebote .o.feat a{background:#0E3A5B!important;color:#fff!important;box-shadow:0 5px 0 #061F33!important;width:100%;text-align:center}
+#angebote .o:has(a[data-cta$="_sonntag"]){background:#FFE3DC!important;--oa:#A8331F}
+#angebote .o:has(a[data-cta$="_semester"]){background:#12B5CB!important;--oa:#0E3A5B}
+#angebote .o:has(a[data-cta$="_intensiv"]){background:#0E3A5B!important;--ot:#fff;--oa:#FFC83D}
+#angebote .o:has(a[data-cta$="_intensiv"]) a{background:#FFC83D!important;box-shadow:0 4px 0 #E0A21C!important}
+#angebote .o:has(a[data-cta$="_flex"]){background:#FFF1C2!important;--oa:#7A4B00}
+#angebote .o:has(a[data-cta$="_winter"]){background:#DDF3FF!important;--oa:#0B5E8A}
+#angebote .o .pr span,#angebote .o .pr{opacity:1}
 </style>
 BLUBBICSS;
 }, 99 );
