@@ -236,6 +236,16 @@ fetch('/wp-json/smo-booking/v1/catalog',{credentials:'omit'}).then(function(r){r
  if(x.slug==='intensiv'&&ss.length)document.querySelectorAll('[data-live="intensiv"]').forEach(function(e){e.textContent=ss.slice(0,3).map(function(s){var l=s.label||s.name||{};return (l.de||l||'').replace(/\s*\(.*\)$/,'')}).join(' · ')});
 })}).catch(function(){});
 }catch(e){}})();
+(function(){try{
+// Kinderseite: Angebots-Buttons scrollen zum Buchungs-Widget (#kurse) und öffnen den passenden Tab
+if(!(document.body.classList.contains('page-id-42330')||/^\/schwimmkurse-kinder-graz\/?$/.test(location.pathname)))return;
+var T={intensiv:1,sonntag:3,flex:4,probe:4,winter:5};
+document.addEventListener('click',function(e){var a=e.target.closest('#angebote a[data-cta]');if(!a)return;
+ var k=a.getAttribute('data-cta').split('_').pop(),tab=T[k]&&document.getElementById('mo-tab-'+T[k]);if(!tab)return;
+ e.preventDefault();e.stopPropagation();tab.click();
+ var tl=tab.closest('[role=tablist]')||tab;setTimeout(function(){tl.scrollIntoView({behavior:'smooth',block:'start'})},50);
+},true);
+}catch(e){}})();
 </script>
 BLUBBIJS;
 }, 99 );
