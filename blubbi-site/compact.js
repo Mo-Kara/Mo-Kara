@@ -29,6 +29,13 @@ function fix(){var a=pc.querySelector('.smo-ct .tab[data-w="adults"]');if(a)a.re
 fix();new MutationObserver(fix).observe(pc,{childList:true,subtree:true});
 }catch(e){}})();
 (function(){try{
+// Angebote: Hauptbutton "Anmelden" (zur Buchung) + unterstrichener Link "Mehr erfahren" (Kursseite)
+var BK={sonntag:'/sonntagskurse/#buchen',semester:'/semesterschwimmkurse/#anmeldung',intensiv:'/intensivwoche/#buchen',flex:'/flex-pass/#buchen',winter:'/winter-pass/#buchen'};
+document.querySelectorAll('#angebote .o a[data-cta]').forEach(function(a){var k=a.getAttribute('data-cta').split('_').pop();if(!BK[k]||a.nextElementSibling&&a.nextElementSibling.classList.contains('bb-learn'))return;
+ var page=a.getAttribute('href');var m=document.createElement('a');m.className='bb-learn';m.href=page;m.textContent='Mehr erfahren';
+ a.setAttribute('href',BK[k]);a.textContent='Anmelden';a.after(m);});
+}catch(e){}})();
+(function(){try{
 // Angebote: Flip-Karten (Vorderseite = Kurz-Info, Rückseite = Regeln + nächste Termine)
 var cards=document.querySelectorAll('#angebote .o');if(!cards.length||document.querySelector('#angebote .bb-in'))return;
 var hov=matchMedia('(hover:hover) and (pointer:fine)'),B={
@@ -42,7 +49,7 @@ cards.forEach(function(o,i){var a=o.querySelector('a[data-cta]');var k=a?a.getAt
 var f=document.createElement('div');f.className='bb-f';while(o.firstChild)f.appendChild(o.firstChild);
 var id='bbb'+i,b=document.createElement('div');b.className='bb-b';b.id=id;b.setAttribute('aria-hidden','true');
 b.innerHTML='<h3>'+f.querySelector('h3').innerHTML+'</h3><ul>'+B[k].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
-var cta=a.cloneNode(true);cta.setAttribute('tabindex','-1');b.appendChild(cta);
+var cta=a.cloneNode(true);cta.setAttribute('tabindex','-1');b.appendChild(cta);var lm=a.nextElementSibling;if(lm&&lm.classList.contains('bb-learn')){var lc=lm.cloneNode(true);lc.setAttribute('tabindex','-1');b.appendChild(lc);}
 var back=document.createElement('button');back.type='button';back.className='bb-turn';back.textContent='← zurück';back.setAttribute('tabindex','-1');b.appendChild(back);
 var turn=document.createElement('button');turn.type='button';turn.className='bb-turn';turn.textContent='Details & Termine ↻';turn.setAttribute('aria-controls',id);turn.setAttribute('aria-expanded','false');a.before(turn);
 var inn=document.createElement('div');inn.className='bb-in';inn.appendChild(f);inn.appendChild(b);o.appendChild(inn);o.classList.add('bb-flip');

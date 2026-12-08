@@ -160,3 +160,9 @@
 @media (prefers-reduced-motion:reduce){.kd-hero .bb-scr img{animation:none}}
 .kd-hero .bb-phone figcaption{color:#fff;text-align:center;font:700 .78rem Nunito,system-ui,sans-serif;padding:10px 6px 4px;opacity:.9}
 @media(max-width:700px){.kd-hero .bb-scr{height:460px}@keyframes bbPan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 460px))}}}
+
+/* Anmelden-Button + Mehr erfahren */
+#angebote .o a[data-cta]{min-width:60%;text-align:center}
+#angebote .o:not(.feat) a[data-cta]{background:#FFC83D!important;color:#0E3A5B!important;box-shadow:0 4px 0 #E0A21C!important}
+#angebote .o:has(a[data-cta$="_intensiv"]) a[data-cta]{background:#FFC83D!important}
+#angebote .o a.bb-learn{display:inline-block!important;background:none!important;box-shadow:none!important;padding:8px 2px 0!important;margin:0!important;color:var(--ot)!important;font-weight:700;font-size:.88rem;text-decoration:underline!important;text-underline-offset:3px;border-radius:0!important;min-width:0}
