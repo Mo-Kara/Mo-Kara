@@ -193,7 +193,7 @@ var today=new Date().toISOString().slice(0,10);
 fetch('/wp-json/smo-booking/v1/catalog',{credentials:'omit'}).then(function(r){return r.json()}).then(function(c){(Array.isArray(c)?c:(c.courses||[])).forEach(function(x){
  var ss=(x.series||[]).filter(function(s){return s.status==='open'&&!s.place&&s.dates&&s.dates.length&&s.dates[s.dates.length-1]>=today});
  if(x.slug==='sonntag'&&ss[0])document.querySelectorAll('[data-live="sonntag"]').forEach(function(e){e.textContent='So '+ss[0].dates.map(d).join(' · ')});
- if(x.slug==='intensiv'&&ss.length)document.querySelectorAll('[data-live="intensiv"]').forEach(function(e){e.textContent=ss.slice(0,3).map(function(s){return (s.label&&s.label.de||'').replace(/\s*\(.*\)$/,'')}).join(' · ')});
+ if(x.slug==='intensiv'&&ss.length)document.querySelectorAll('[data-live="intensiv"]').forEach(function(e){e.textContent=ss.slice(0,3).map(function(s){var l=s.label||s.name||{};return (l.de||l||'').replace(/\s*\(.*\)$/,'')}).join(' · ')});
 })}).catch(function(){});
 }catch(e){}})();
 </script>
