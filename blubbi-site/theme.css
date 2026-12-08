@@ -102,3 +102,19 @@
 #angebote .o:has(a[data-cta$="_flex"]){background:#FFF1C2!important;--oa:#7A4B00}
 #angebote .o:has(a[data-cta$="_winter"]){background:#DDF3FF!important;--oa:#0B5E8A}
 #angebote .o .pr span,#angebote .o .pr{opacity:1}
+/* Flip-Karten */
+#angebote .o.bb-flip{background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important;perspective:1200px;display:block!important}
+#angebote .bb-in{display:grid;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+#angebote .o.on .bb-in{transform:rotateY(180deg)}
+#angebote .bb-f,#angebote .bb-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:6px;background:var(--obg,#fff);box-shadow:0 10px 0 rgba(14,58,91,.14);color:var(--ot)}
+#angebote .bb-b{transform:rotateY(180deg)}
+#angebote .bb-b h3{font-size:1.1rem!important;margin:0 0 4px!important}
+#angebote .bb-b ul{margin:0 0 12px;padding:0;list-style:none;font:600 .9rem/1.45 Nunito,system-ui,sans-serif;flex:1}
+#angebote .bb-b li{padding:4px 0 4px 22px;position:relative}#angebote .bb-b li:before{content:"🫧";position:absolute;left:0;font-size:.8rem;top:5px}
+#angebote .bb-turn{background:none;border:0;padding:6px 0;margin:2px 0 8px;font:800 .85rem Nunito,system-ui,sans-serif;color:var(--ot);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+#angebote .bb-b .bb-turn{margin:10px 0 0}
+#angebote .bb-turn:focus-visible,#angebote .o a:focus-visible{outline:3px solid #0E3A5B;outline-offset:3px}
+#angebote .o:has(a[data-cta$="_intensiv"]) .bb-turn:focus-visible{outline-color:#FFC83D}
+#angebote .o.feat{--obg:#FFC83D}#angebote .o:has(a[data-cta$="_sonntag"]){--obg:#FFE3DC}#angebote .o:has(a[data-cta$="_semester"]){--obg:#12B5CB}
+#angebote .o:has(a[data-cta$="_intensiv"]){--obg:#0E3A5B}#angebote .o:has(a[data-cta$="_flex"]){--obg:#FFF1C2}#angebote .o:has(a[data-cta$="_winter"]){--obg:#DDF3FF}
+@media (prefers-reduced-motion:reduce){#angebote .bb-in{transition:none}}

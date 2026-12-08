@@ -109,6 +109,22 @@ add_action( 'wp_head', function () {
 #angebote .o:has(a[data-cta$="_flex"]){background:#FFF1C2!important;--oa:#7A4B00}
 #angebote .o:has(a[data-cta$="_winter"]){background:#DDF3FF!important;--oa:#0B5E8A}
 #angebote .o .pr span,#angebote .o .pr{opacity:1}
+/* Flip-Karten */
+#angebote .o.bb-flip{background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important;perspective:1200px;display:block!important}
+#angebote .bb-in{display:grid;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+#angebote .o.on .bb-in{transform:rotateY(180deg)}
+#angebote .bb-f,#angebote .bb-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:6px;background:var(--obg,#fff);box-shadow:0 10px 0 rgba(14,58,91,.14);color:var(--ot)}
+#angebote .bb-b{transform:rotateY(180deg)}
+#angebote .bb-b h3{font-size:1.1rem!important;margin:0 0 4px!important}
+#angebote .bb-b ul{margin:0 0 12px;padding:0;list-style:none;font:600 .9rem/1.45 Nunito,system-ui,sans-serif;flex:1}
+#angebote .bb-b li{padding:4px 0 4px 22px;position:relative}#angebote .bb-b li:before{content:"🫧";position:absolute;left:0;font-size:.8rem;top:5px}
+#angebote .bb-turn{background:none;border:0;padding:6px 0;margin:2px 0 8px;font:800 .85rem Nunito,system-ui,sans-serif;color:var(--ot);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+#angebote .bb-b .bb-turn{margin:10px 0 0}
+#angebote .bb-turn:focus-visible,#angebote .o a:focus-visible{outline:3px solid #0E3A5B;outline-offset:3px}
+#angebote .o:has(a[data-cta$="_intensiv"]) .bb-turn:focus-visible{outline-color:#FFC83D}
+#angebote .o.feat{--obg:#FFC83D}#angebote .o:has(a[data-cta$="_sonntag"]){--obg:#FFE3DC}#angebote .o:has(a[data-cta$="_semester"]){--obg:#12B5CB}
+#angebote .o:has(a[data-cta$="_intensiv"]){--obg:#0E3A5B}#angebote .o:has(a[data-cta$="_flex"]){--obg:#FFF1C2}#angebote .o:has(a[data-cta$="_winter"]){--obg:#DDF3FF}
+@media (prefers-reduced-motion:reduce){#angebote .bb-in{transition:none}}
 </style>
 BLUBBICSS;
 }, 99 );
@@ -150,6 +166,35 @@ window.addEventListener('hashchange',openHash);openHash();
 var pc=document.querySelector('.hm-hero .pc');if(!pc||!(document.body.classList.contains('page-id-42329')||location.pathname==='/'))return;
 function fix(){var a=pc.querySelector('.smo-ct .tab[data-w="adults"]');if(a)a.remove();var k=pc.querySelector('.smo-ct .tab[data-w="kids"]');if(k&&k.textContent!=='Graz')k.textContent='Graz';var h=pc.querySelector('.smo-ct h3');if(h&&h.textContent!=='Nächste Kinderkurse')h.textContent='Nächste Kinderkurse';}
 fix();new MutationObserver(fix).observe(pc,{childList:true,subtree:true});
+}catch(e){}})();
+(function(){try{
+// Angebote: Flip-Karten (Vorderseite = Kurz-Info, Rückseite = Regeln + nächste Termine)
+var cards=document.querySelectorAll('#angebote .o');if(!cards.length||document.querySelector('#angebote .bb-in'))return;
+var B={
+probe:['Kennenlernen & Level bestimmen','30 Min 35 € · 45 Min 50 €','Einmal pro Familie','Danach wissen Sie, welcher Kurs passt'],
+sonntag:['4 Sonntage hintereinander, immer gleiche Uhrzeit','Fixe Termine – kein Verschieben','Krank? Nachholoption zubuchbar (15 € / 25 €, mit ärztl. Bestätigung)','<b>Nächster Block:</b> <span data-live="sonntag">siehe Kursseite</span>'],
+semester:['<b>12 fixe Dienstage:</b> 30.03.–15.06.2027','Uhrzeit zwischen 14:45 und 19:00 – bleibt für alle Termine gleich','Kein Verschieben, kein Nachholen – Platz weitergeben ist möglich','Anmeldung ab 01.01.2027 · −50 € bis 31.01.'],
+intensiv:['5 Tage am Stück, immer gleiche Uhrzeit','<b>Nächste Wochen:</b> <span data-live="intensiv">siehe Kursseite</span>','Fixe Termine – krank? Nachholoption zubuchbar (15 € / 25 €)'],
+flex:['3 oder 5 Einheiten','Termine selbst wählen: Dienstag oder Sonntag','Bis 24 h vorher selbst verschieben','3 Monate aktiv, danach pausiert'],
+winter:['10 Einheiten, einlösbar bis 31.03.2027','Termine selbst wählen: Di, Sa oder So','Bis 24 h vorher in der App verschieben','Nur Kinder 3–14 · nur 8 Plätze · Anmeldeschluss 20.12.']};
+cards.forEach(function(o,i){var a=o.querySelector('a[data-cta]');var k=a?a.getAttribute('data-cta').split('_').pop():'';if(!B[k])return;
+var f=document.createElement('div');f.className='bb-f';while(o.firstChild)f.appendChild(o.firstChild);
+var id='bbb'+i,b=document.createElement('div');b.className='bb-b';b.id=id;b.setAttribute('aria-hidden','true');
+b.innerHTML='<h3>'+f.querySelector('h3').innerHTML+'</h3><ul>'+B[k].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+var cta=a.cloneNode(true);cta.setAttribute('tabindex','-1');b.appendChild(cta);
+var back=document.createElement('button');back.type='button';back.className='bb-turn';back.textContent='← zurück';back.setAttribute('tabindex','-1');b.appendChild(back);
+var turn=document.createElement('button');turn.type='button';turn.className='bb-turn';turn.textContent='Details & Termine ↻';turn.setAttribute('aria-controls',id);turn.setAttribute('aria-expanded','false');a.before(turn);
+var inn=document.createElement('div');inn.className='bb-in';inn.appendChild(f);inn.appendChild(b);o.appendChild(inn);o.classList.add('bb-flip');
+function set(on){o.classList.toggle('on',on);turn.setAttribute('aria-expanded',on);b.setAttribute('aria-hidden',!on);f.setAttribute('aria-hidden',on);
+ f.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?-1:0});b.querySelectorAll('a,button').forEach(function(e){e.tabIndex=on?0:-1});(on?back:turn).focus({preventScroll:true});}
+turn.addEventListener('click',function(){set(true)});back.addEventListener('click',function(){set(false)});});
+function d(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'}
+var today=new Date().toISOString().slice(0,10);
+fetch('/wp-json/smo-booking/v1/catalog',{credentials:'omit'}).then(function(r){return r.json()}).then(function(c){(Array.isArray(c)?c:(c.courses||[])).forEach(function(x){
+ var ss=(x.series||[]).filter(function(s){return s.status==='open'&&!s.place&&s.dates&&s.dates.length&&s.dates[s.dates.length-1]>=today});
+ if(x.slug==='sonntag'&&ss[0])document.querySelectorAll('[data-live="sonntag"]').forEach(function(e){e.textContent='So '+ss[0].dates.map(d).join(' · ')});
+ if(x.slug==='intensiv'&&ss.length)document.querySelectorAll('[data-live="intensiv"]').forEach(function(e){e.textContent=ss.slice(0,3).map(function(s){return (s.label&&s.label.de||'').replace(/\s*\(.*\)$/,'')}).join(' · ')});
+})}).catch(function(){});
 }catch(e){}})();
 </script>
 BLUBBIJS;
