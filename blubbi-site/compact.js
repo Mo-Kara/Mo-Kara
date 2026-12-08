@@ -1,5 +1,5 @@
 (function(){try{
-var p=location.pathname,home=p==='/',kids=/^\/schwimmkurse-kinder-graz\/?$/.test(p);if(!home&&!kids)return;
+var p=location.pathname,bc=document.body.classList,home=(p==='/'&&!bc.contains('page-id-42330'))||bc.contains('page-id-42329'),kids=/^\/schwimmkurse-kinder-graz\/?$/.test(p)||bc.contains('page-id-42330');if(!home&&!kids)return;
 if(document.querySelector('.bb-more'))return;
 function more(nodes,before){var d=document.createElement('details');d.className='bb-more';
 d.innerHTML='<summary><span>Mehr über Mo, den Schwimm-Weg &amp; häufige Fragen</span></summary>';
