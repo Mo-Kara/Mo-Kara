@@ -222,6 +222,7 @@ fix();new MutationObserver(fix).observe(pc,{childList:true,subtree:true});
 // Angebote: Hauptbutton "Anmelden" (zur Buchung) + unterstrichener Link "Mehr erfahren" (Kursseite)
 var BK={sonntag:'/sonntagskurse/#buchen',semester:'/semesterschwimmkurse/#anmeldung',intensiv:'/intensivwoche/#buchen',flex:'/flex-pass/#buchen',winter:'/winter-pass/#buchen'};
 document.querySelectorAll('#angebote .o a[data-cta]').forEach(function(a){var k=a.getAttribute('data-cta').split('_').pop();if(!BK[k]||a.nextElementSibling&&a.nextElementSibling.classList.contains('bb-learn'))return;
+ if(!(document.body.classList.contains('page-id-42330')||/^\/schwimmkurse-kinder-graz\/?$/.test(location.pathname))){a.textContent='Mehr erfahren';return;} // Startseite: nur ein Button zur Kursseite (Mo, 9 Dec)
  var page=a.getAttribute('href');var m=document.createElement('a');m.className='bb-learn';m.href=page;m.textContent='Mehr erfahren';
  a.setAttribute('href',BK[k]);a.textContent='Anmelden';a.after(m);});
 }catch(e){}})();
