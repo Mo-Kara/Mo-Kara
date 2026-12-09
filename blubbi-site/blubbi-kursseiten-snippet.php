@@ -261,6 +261,7 @@ add_action( 'wp_head', function () {
 .wx-pass{border-radius:28px!important;box-shadow:0 8px 0 rgba(14,58,91,.18),0 24px 50px rgba(14,58,91,.2)!important}
 .wx-meter i,.wx-meter span{background:#FFC83D}
 .wx-pr .rule{border:2px solid #FFC83D!important;border-radius:24px!important;background:#FFF8E1!important}
+.wx-pr .rule b{color:#0E3A5B!important}.wx-pr .rule p{color:#3F6178!important}
 </style>
 BBCCSS;
 }, 99 );
