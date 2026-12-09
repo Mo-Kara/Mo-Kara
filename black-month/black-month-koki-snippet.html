@@ -1,0 +1,50 @@
+<!-- Black Month bar, Koki style (Mo 09.12.2026): ONE running bar on top, right under the menu (was a black frame on all 4 sides). Same pages as before: not Gratkorn, Semesterkurs, /app/, /anmeldung/, /schwimmstunden/.
+     Same offer as code FRUEH25 (−25 €, Intensivwoche Graz, Semester + Ostern 2027, book by 31.12.). Switches itself off on 01.01.2027 00:01 Vienna. Undo = paste the old version back (backup) or deactivate this WPCode snippet. -->
+<style id="bm-css">
+:root{--bm:30px}
+@media (max-width:767px){:root{--bm:28px}}
+.bm-e{position:fixed;z-index:45;left:0;right:0;top:var(--bm-top,0px);height:var(--bm);display:block;overflow:hidden;background:#FFC83D!important;color:#0E3A5B!important;text-decoration:none!important;font:600 14px/var(--bm) Fredoka,Nunito,system-ui,sans-serif;white-space:nowrap;cursor:pointer;border-bottom:3px solid #12B5CB;box-shadow:0 3px 10px rgba(14,58,91,.15)}
+.bm-e:focus-visible{outline:3px solid #0E3A5B;outline-offset:-3px}
+.bm-run{display:inline-block;will-change:transform;animation:bm-left var(--bm-d,40s) linear infinite}
+.bm-e:hover .bm-run{animation-play-state:paused}
+@keyframes bm-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bm-run b{font-weight:700}
+.bm-run .bm-c{display:inline-block;background:#FF6F59;color:#fff!important;border-radius:999px;padding:0 9px;line-height:20px;font-weight:700;letter-spacing:.04em;margin:0 2px}
+.bm-run .bm-k{display:inline-block;vertical-align:middle;width:22px;height:16px;margin:0 6px 2px 0}
+@media (max-width:767px){.bm-e{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bm-run{animation:none!important}}
+</style>
+<script>
+(function(){
+  if (Date.now() >= Date.parse('2027-01-01T00:01:00+01:00')) return; // off from 01.01.2027 00:01 Vienna (Mo), even if a cached page is served
+  var p = location.pathname.toLowerCase();
+  if (/gratkorn|^\/app\/|^\/anmeldung\/|^\/schwimmstunden\/|^\/semesterschwimmkurse/.test(p) || /[?&]page_id=21527\b/.test(location.search)) return; // no bar on Gratkorn / Semesterkurs (Mo)
+  var en = /^\/(english|en)(\/|$)/.test(p) || (document.documentElement.lang || '').slice(0,2) === 'en';
+  // small red Koki fish (same colours as the mascot)
+  var fish = '<svg class="bm-k" viewBox="0 0 44 32" aria-hidden="true"><path d="M8 16 0 6v20z" fill="#FF6F59"/><ellipse cx="25" cy="16" rx="17" ry="13" fill="#FF6F59"/><circle cx="31" cy="12" r="5" fill="#fff" stroke="#0E3A5B" stroke-width="2"/><circle cx="32" cy="12" r="2" fill="#0E3A5B"/></svg>';
+  var msg = en
+    ? fish + '<b>Black Month</b> · −25 € on Intensive Weeks in the semester &amp; Easter holidays 2027 · code <span class="bm-c">FRUEH25</span> · until 31 Dec · <b>Book now →</b>'
+    : fish + '<b>Black Month</b> · −25 € auf Intensivwochen in den Semester- &amp; Osterferien 2027 · Code <span class="bm-c">FRUEH25</span> · nur bis 31.12. · <b>Jetzt buchen →</b>';
+  var href = en ? '/buchen/?lang=en&kurs=intensiv' : (p === '/intensivwoche/' ? '#wochen' : '/intensivwoche/#wochen');
+  var label = en ? 'Black Month: 25 euro off Intensive Weeks – book now' : 'Black Month: 25 Euro Rabatt auf Intensivwochen – jetzt buchen';
+  var unit = msg + ' &nbsp;&nbsp;&nbsp; ';
+  function go(){
+    if (document.getElementById('bm-t')) return;
+    var a = document.createElement('a');
+    a.id = 'bm-t'; a.className = 'bm-e'; a.href = href; a.innerHTML = '<span class="bm-run">' + unit + '</span>';
+    a.setAttribute('data-cta', 'black_month_frame'); a.setAttribute('aria-label', label);
+    document.body.appendChild(a);
+    document.documentElement.classList.add('bm-on');
+    // fill with copies so the loop has no gap (≈50 px/s)
+    function fill(){ var r = a.firstChild; r.innerHTML = unit; var one = r.offsetWidth; if (!one) return;
+      var n = Math.ceil(innerWidth / one) + 1, half = new Array(n + 1).join(unit); r.innerHTML = half + half; a.style.setProperty('--bm-d', Math.round(one * n / 50) + 's'); }
+    var lw = innerWidth; fill(); addEventListener('resize', function(){ if (innerWidth !== lw) { lw = innerWidth; fill(); } }); // phones fire resize on scroll: refill only on real width change
+    // bar sits right under the (sticky) menu and follows it when it scrolls away
+    var hd = document.querySelector('#smoHeader,#moEnHeader,header.smo-header,header.site-header,header');
+    var root = document.documentElement.style, last = -1;
+    function place(){ var y = hd ? Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) : 0; if (y !== last) { last = y; root.setProperty('--bm-top', y + 'px'); } }
+    place(); addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();
+</script>
