@@ -1,0 +1,71 @@
+<div class="fc ew-nk" aria-label="Nächste Kurse und Preise">
+  <div class="top"><b>Nächste Kurse</b><span id="ewnkSub">Bad zur Sonne, Graz · Privatstunden</span></div>
+  <div class="tabs" role="tablist"><button type="button" class="tab on" data-w="graz" aria-selected="true">Graz</button><button type="button" class="tab" data-w="gk" aria-selected="false">Gratkorn<span class="nw">Neu</span></button></div>
+  <div class="rows" id="ewnkRows"><a class="row" href="/buchen/?kurs=flex&amp;paket=29"><div class="t">Probestunde · 45 Min</div><div class="p">50 €</div><div class="d">Allein · zu zweit 60 € · einmal pro Person</div><div class="b ok">Erster Schritt</div></a></div>
+  <p class="foot" id="ewnkFoot"><a href="#preise">Alle Preise ansehen →</a></p>
+  <details class="first"><summary>So läuft Ihre erste Stunde (45 Min) ↓</summary>
+  <ol>
+   <li><span>0–10′</span><div><b>Kennenlernen</b>Wir sprechen über Ihr Ziel und Ihr Stoppzeichen.</div></li>
+   <li><span>10–30′</span><div><b>Brusttiefes Wasser</b>Ruhig stehen, ausatmen, schweben – nichts ohne Ihr Okay.</div></li>
+   <li><span>30–40′</span><div><b>Erster Erfolg</b>Ein kleines Ziel, das Sie heute schaffen.</div></li>
+   <li><span>40–45′</span><div><b>Ihr Plan</b>Welcher Weg passt und wie viele Stunden realistisch sind.</div></li>
+  </ol></details>
+ </div>
+<style>
+.ew-nk .tabs{display:flex;gap:6px;margin:14px 0 10px}
+.ew-nk .tab{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 6px;font-family:inherit;font-weight:700;font-size:.9rem;line-height:1;cursor:pointer}
+.ew-nk .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ew-nk .nw{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:99px;background:#F7C548;color:#5A2A06;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.ew-nk .rows{display:grid;gap:8px}
+.ew-nk .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-decoration:none!important;color:inherit!important}
+.ew-nk .row:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(7,42,64,.10)}
+.ew-nk .t{font-weight:800;font-size:.9rem;line-height:1.25;color:var(--navy)}
+.ew-nk .p{font-weight:800;font-size:1rem;color:var(--navy);text-align:right;white-space:nowrap}
+.ew-nk .d{font-size:.8rem;color:var(--mut);line-height:1.35}
+.ew-nk .b{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 8px;white-space:nowrap;justify-self:end}
+.ew-nk .b.ok{background:#DDF3F0;color:#127267}.ew-nk .b.few{background:#FDEBD3;color:#9A5B0B}.ew-nk .b.wl{background:#EEF1F4;color:#4A6478}
+.ew-nk .foot{margin:10px 0 0;font-size:.82rem}
+.ew-nk .foot a{color:var(--sea);font-weight:700;text-decoration:none}
+.ew-nk details.first{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.ew-nk details.first summary{cursor:pointer;color:var(--sea);font-weight:700;font-size:.85rem;list-style:none}
+.ew-nk details.first summary::-webkit-details-marker{display:none}
+.ew-nk details.first ol{margin-top:10px}
+</style>
+<script>
+(function(){try{
+var R=document.getElementById('ewnkRows');if(!R)return;var box=R.parentNode,sub=document.getElementById('ewnkSub'),foot=document.getElementById('ewnkFoot');
+var MON=['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'],WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function P(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function dm(d){return d.getDate()+'. '+MON[d.getMonth()];}
+function range(ds){var f=P(ds[0]),l=P(ds[ds.length-1]);return (f.getMonth()===l.getMonth()?f.getDate()+'.–'+dm(l):dm(f)+' – '+dm(l))+' '+l.getFullYear();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var today=new Date();today.setHours(0,0,0,0);
+function eur(c){return Math.round(c/100)+' €';}
+function minp(c,ids){var m=1e9;((c&&c.variants)||[]).forEach(function(v){if(ids.indexOf(v.id)>-1&&v.price<m)m=v.price;});return m<1e9?'ab '+eur(m):'';}
+function vp(c,id){var x=((c&&c.variants)||[]).filter(function(v){return v.id===id;})[0];return x?eur(x.price):'';}
+function seriesOf(c){return((c&&c.series)||[]).filter(function(s){return s.status==='open'&&!s.place&&s.dates.length&&P(s.dates[s.dates.length-1])>=today;}).sort(function(a,b){return a.dates[0]<b.dates[0]?-1:1;})[0];}
+function free(n){n=n||0;return n<=0?['wl','Warteliste']:[n<=2?'few':'ok',n===1?'1 Platz frei':n+' Plätze frei'];}
+var rows={graz:null,gk:[]},cur='graz';
+var TABS={graz:['Bad zur Sonne, Graz · Privatstunden','#preise','Alle Preise ansehen →'],gk:['Hallenbad Gratkorn · Kleingruppen','/schwimmkurse-gratkorn/','Alle Gruppenkurse in Gratkorn →']};
+var first=R.innerHTML;
+function row(r){return '<a class="row" href="'+r.h+'"><div class="t">'+esc(r.t)+'</div><div class="p">'+esc(r.p||'')+'</div><div class="d">'+r.d+'</div><div class="b '+r.b[0]+'">'+esc(r.b[1])+'</div></a>';}
+function draw(){var a=rows[cur];R.innerHTML=a===null?first:(a.length?a.map(row).join(''):'<p class="d">Derzeit kein Kurs geplant.</p>');sub.textContent=TABS[cur][0];foot.innerHTML='<a href="'+TABS[cur][1]+'">'+TABS[cur][2]+'</a>';
+[].forEach.call(box.querySelectorAll('.tab'),function(b){var on=b.getAttribute('data-w')===cur;b.className='tab'+(on?' on':'');b.setAttribute('aria-selected',on?'true':'false');});}
+[].forEach.call(box.querySelectorAll('.tab'),function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-w');draw();});});
+Promise.all([
+ fetch('/wp-json/smo-booking/v1/catalog',{credentials:'omit'}).then(function(r){return r.json();}).catch(function(){return null;}),
+ fetch('/wp-json/smo-booking/v1/groups',{credentials:'omit'}).then(function(r){return r.json();}).catch(function(){return null;})
+]).then(function(res){
+ if(res[0]&&res[0].courses){var by={};res[0].courses.forEach(function(c){by[c.slug]=c;});var F=by.flex,I=by.intensiv,S=by.sonntag,g=[];
+  if(F){var nx='';if(F.next){var n=P(F.next.slice(0,10));nx='<br>Nächster freier Termin: '+WD[n.getDay()]+' '+n.getDate()+'.'+(n.getMonth()+1)+'.';}
+   g.push({t:'Probestunde · 45 Min',d:'Allein · zu zweit '+esc(vp(F,30)||'60 €')+' · einmal pro Person'+nx,p:vp(F,29)||'50 €',b:['ok','Erster Schritt'],h:'/buchen/?kurs=flex&amp;paket=29'});
+   g.push({t:'Flex-Pass · 3 oder 5 Stunden',d:'Termine selbst buchen (Di oder So), bis 24 Std. vorher verschiebbar',p:minp(F,[18,19,32,33]),b:['ok','Flexibel'],h:'/buchen/?kurs=flex'});}
+  var si=seriesOf(I);if(I&&si)g.push({t:'Intensivwoche',d:esc(range(si.dates))+' · 5 Tage hintereinander',p:minp(I,[2,3]),b:free(si.free&&si.free['2']),h:'/buchen/?kurs=intensiv'});
+  var ss=seriesOf(S);if(S&&ss){var f0=P(ss.dates[0]);g.push({t:'Sonntagstraining',d:'ab Sonntag, '+dm(f0)+' '+f0.getFullYear()+' · '+ss.dates.length+' Sonntage',p:minp(S,[5,6]),b:free(ss.free&&ss.free['5']),h:'/buchen/?kurs=sonntag'});}
+  if(g.length)rows.graz=g;}
+ rows.gk=((res[1]&&res[1].groups)||[]).filter(function(x){return x.open&&x.who==='adults'&&x.dates&&x.dates.length&&P(x.dates[x.dates.length-1])>=today;}).sort(function(a,b){return a.dates[0]<b.dates[0]?-1:1;}).map(function(x){var f=P(x.dates[0]);
+  return {t:x.title.replace(/^Erwachsene\s*·\s*/,''),d:'ab '+WD[f.getDay()]+' '+dm(f)+' '+f.getFullYear()+' · '+x.dates.length+' Termine<br>'+esc(x.start)+(x.end?'–'+esc(x.end):'')+' Uhr · Kleingruppe',p:eur(x.price),b:free(x.left),h:'/schwimmkurse-gratkorn/'};});
+ draw();
+});
+}catch(e){}})();
+</script>
