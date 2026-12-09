@@ -301,6 +301,7 @@ add_action( 'wp_head', function () {
 .gp .bb-more{background:#F2FBFD}
 .gp .bb-more .sec{padding:48px 0}
 @media(max-width:640px){.gp-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
+.gp-adult .gp-o{background:#DDF3FF!important}.gp-adult .gp-o:first-child{background:#FFE3DC!important}
 </style>
 BBCCSS;
 }, 99 );
