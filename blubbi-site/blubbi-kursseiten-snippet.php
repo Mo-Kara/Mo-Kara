@@ -133,7 +133,7 @@ var C=[
 C.forEach(function(c){var r=document.querySelector(c.root);if(!r||r.querySelector('.bb-hero'))return;
  var h=r.querySelector(c.h1);if(h){var d=document.createElement('div');d.className='bb-hero';d.innerHTML=SVGF+'<p class="bb-say">'+c.say+'</p>';
   var e=h.previousElementSibling&&/badge|eye/.test(h.previousElementSibling.className)?h.previousElementSibling:h;e.parentNode.insertBefore(d,e);}
- var top=function(s){var el=r.querySelector(s);while(el&&el.parentElement!==r)el=el.parentElement;return el;};
+ var top=function(s){var el=document.querySelector(s);while(el&&el.parentElement!==r&&el.parentElement!==r.parentElement)el=el.parentElement;return el===r?null:el;}; // auch Geschwister-Blöcke neben dem Wrapper (Flex: #buchen)
  var at=r.querySelector('section');c.first.map(top).filter(Boolean).forEach(function(s){if(s!==at){at.after(s);at=s}});
  var fold=[];c.fold.map(top).forEach(function(s){if(s&&fold.indexOf(s)<0&&c.first.map(top).indexOf(s)<0)fold.push(s)});
  if(!fold.length)return;var m=document.createElement('details');m.className='bb-more';m.innerHTML='<summary><span>'+c.label+'</span></summary>';fold.forEach(function(s){m.appendChild(s)});at.after(m);
