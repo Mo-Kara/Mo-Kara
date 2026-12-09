@@ -1,0 +1,27 @@
+<!-- Footer: Gratkorn + Graz-Umgebung (Mo 09.12.2026). Adds 2 links to "Kurse & Seiten" and a Gratkorn chip next to "Bad zur Sonne, Graz". German pages only, not on /anmeldung/ or /schwimmstunden/. Undo = deactivate this snippet. -->
+<script>
+(function(){
+  var p = location.pathname;
+  if (/(^|\/)(anmeldung|schwimmstunden)(\/|$)/.test(p) || /^\/(english|en)(\/|$)/.test(p) || (document.documentElement.lang || 'de').slice(0,2) !== 'de') return;
+  var B = 'https://schwimmschulemo.at';
+  function run(){
+    var nav = document.querySelector('.mo-footer nav[aria-label="Seiten"] .ft-links');
+    if (nav && !nav.querySelector('.ft-orte')) {
+      var adults = nav.querySelector('a[href*="erwachsene"]');
+      var after = adults ? adults.closest('li') : nav.lastElementChild;
+      [[B + '/schwimmkurse-gratkorn/', 'Gratkorn (Gruppenkurse)'], [B + '/schwimmkurs-graz-umgebung/', 'Graz-Umgebung']].forEach(function(l){
+        var li = document.createElement('li'); li.className = 'ft-orte';
+        var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1];
+        li.appendChild(a); after.after(li); after = li;
+      });
+    }
+    var chips = document.querySelector('.mo-footer .ft-chips');
+    if (chips && !chips.querySelector('.ft-gk') && chips.firstElementChild) {
+      var c = chips.firstElementChild.cloneNode(true); c.classList.add('ft-gk');
+      var t = c.lastChild; if (t && t.nodeType === 3) t.nodeValue = ' Hallenbad Gratkorn (Gruppen)';
+      chips.firstElementChild.after(c);
+    }
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
+})();
+</script>

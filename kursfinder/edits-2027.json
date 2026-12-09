@@ -1,0 +1,11 @@
+[
+ ["Termine dienstags, samstags & sonntags selbst buchen", "Termine dienstags oder sonntags selbst buchen"],
+ ["10 Einheiten bis 31. März, dienstags, samstags oder sonntags.", "10 Einheiten bis 31. März, dienstags oder sonntags."],
+ ["Ihr Kind schwimmt den ganzen Winter weiter, dienstags, samstags oder sonntags im Bad zur Sonne.", "Ihr Kind schwimmt den ganzen Winter weiter, dienstags oder sonntags im Bad zur Sonne."],
+ ["<li><b>Termine</b>Di, Sa, So – selbst wählen</li>", "<li><b>Termine</b>Di oder So – selbst wählen</li>"],
+ ["wählen Sie Ihre Termine selbst (Di, Sa, So)", "wählen Sie Ihre Termine selbst (Di oder So)"],
+ ["<strong>Einmal pro Woche</strong><small>Sonntagstraining</small>", "<strong>Fester Termin</strong><small>Sonntagstraining (4 Sonntage) oder Semesterkurs (12 Dienstage)</small>"],
+ ["['sonntag'].forEach", "['sonntag', 'semester'].forEach"],
+ ["'<h3 class=\"fr-name\">Sonntagstraining</h3>'", "'<h3 class=\"fr-name\">Fester Termin – zwei Möglichkeiten</h3>'"],
+ ["  COURSES.winter = {", "  COURSES.semester = { ico: '<span style=\"font-size:1.4em\">📅</span>', name: 'Semesterkurs (Dienstag)', desc: '12 fixe Dienstage von März bis Juni 2027 – immer gleiche Uhrzeit, privat 1:1 oder zu zweit. Anmeldung ab 01.01.2027, −50 € bis 31.01.', packs: { child: [['12 × 30 Min · 340 € (ab 01.02.: 390 €)']], adult: [['12 × 45 Min · 1 Person · 535 € (ab 01.02.: 585 €)']], partner: [['12 × 45 Min · 2 Kinder · 655 € (ab 01.02.: 705 €)']] }, cta: { label: 'Semesterkurs ansehen', href: 'https://schwimmschulemo.at/semesterschwimmkurse/' } };\n  COURSES.winter = {"]
+]
