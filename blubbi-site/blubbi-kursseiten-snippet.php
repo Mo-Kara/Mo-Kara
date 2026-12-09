@@ -115,6 +115,7 @@ add_action( 'wp_head', function () {
 .fx-pil article,.fx-faq details{border-color:#CDEFF5!important;border-radius:22px!important}
 .fx .bb-more .fx-sec,.fx .bb-more section{padding-top:48px;padding-bottom:48px}
 @media(max-width:640px){.fx-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
+.fx-pc:last-child:not(.fx-dark){background:#DDF3FF!important}
 </style>
 BBCCSS;
 }, 99 );

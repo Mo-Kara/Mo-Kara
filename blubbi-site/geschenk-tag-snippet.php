@@ -3,7 +3,7 @@
 add_action( 'wp_footer', function () {
 	echo <<<'GIFTTAG'
 <style id="mo-gift-tag">
-html body #smo-gift.on{transform:translateX(calc(100% - 50px))!important}
+html body #smo-gift.on{transform:translateX(calc(100% - 60px))!important}
 html body #smo-gift.on.bb-open{transform:translateX(0)!important}
 html body #smo-gift{top:auto!important;bottom:120px!important}
 html body #smo-gift:not(.bb-open) button.x{display:none!important}
