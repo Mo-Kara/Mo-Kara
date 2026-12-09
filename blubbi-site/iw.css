@@ -42,3 +42,4 @@
 .iw-bar{background:rgba(14,58,91,.96)!important}
 .iw .bb-more{background:#F2FBFD}
 .iw .bb-more .sec{padding:48px 0}
+.iw-hero h1{line-height:1.12!important}@media(max-width:640px){.iw-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
