@@ -255,7 +255,8 @@ add_action( 'wp_head', function () {
 .wx .bb-more{background:#F2FBFD}
 .wx .bb-more .sec{padding:48px 0}
 .wx-hero h1{line-height:1.12!important}@media(max-width:640px){.wx-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
-.wx-gift{background:#FFF8E1!important}
+.wx-gift{background:linear-gradient(160deg,#12B5CB 0%,#0F8FB0 55%,#0E3A5B 100%)!important}
+.wx-gift .eye{color:#FFC83D!important}
 .wx-vc{background:linear-gradient(135deg,#FF6F59,#FFC83D)!important;border-radius:28px!important;color:#0E3A5B!important}
 .wx-pass{border-radius:28px!important;box-shadow:0 8px 0 rgba(14,58,91,.18),0 24px 50px rgba(14,58,91,.2)!important}
 .wx-meter i,.wx-meter span{background:#FFC83D}
