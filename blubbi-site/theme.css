@@ -1,4 +1,4 @@
-/* Blubbi-Stil für Startseite + Kinderseite (Mo 08.12.2026). Nur Optik: Inhalte, Links und Buchung bleiben gleich. Undo = Snippet deaktivieren. */
+/* Koki-Stil für Startseite + Kinderseite (Mo 08.12.2026). Nur Optik: Inhalte, Links und Buchung bleiben gleich. Undo = Snippet deaktivieren. */
 :is(.hm,.kd){--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;--coral:#FF6F59;--water:#12B5CB;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 :is(.hm,.kd) :is(h1,h2,h3,.h2,.btn,.eye,.tag,small,.pr b,.facts b){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 :is(.hm,.kd) :is(p,li,a,span,td,th,figcaption,blockquote,div,summary){font-family:'Nunito',system-ui,-apple-system,sans-serif}
@@ -30,7 +30,7 @@
 :is(.hm-hero,.kd-hero) .facts span{color:#fff!important;font-weight:600}
 :is(.hm-hero,.kd-hero) .slot{background:rgba(255,255,255,.2)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}
 .hm-loc,.hm-loc span{color:#fff!important}.hm-loc a{color:#FFC83D!important;text-shadow:0 2px 0 rgba(14,58,91,.25)}
-/* Blubbi im Hero */
+/* Koki im Hero */
 .bb-hero{display:flex;align-items:flex-end;gap:12px;margin:0 0 14px}
 .bb-hero svg{width:120px;height:auto;flex:0 0 auto;filter:drop-shadow(0 6px 0 rgba(14,58,91,.18));animation:bbSwim 3.2s ease-in-out infinite}
 :is(.hm,.kd) .bb-say{position:relative;background:#fff;color:#0E3A5B;font-family:'Fredoka','Nunito',sans-serif!important;font-weight:600;font-size:1.05rem;line-height:1.3;padding:12px 16px;border-radius:22px;box-shadow:0 6px 0 rgba(14,58,91,.15);max-width:300px}
@@ -75,7 +75,7 @@
 :is(.hm-off,.kd-off) .o>p,:is(.hm-off,.kd-off) .o>.note,.hm-who a p,:is(.hm-end,.kd-end) .sub,.kd-off .c .sub,.pricing .section-sub,.course-panel .cp-info>p,.kd-wx p,.mo-appband .mo-lead,.mo-appband .mo-phone,.mo-footer .ft-tag{display:none!important}
 
 :is(.hm-rev,.kd-rev) figure p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-/* Footer im Blubbi-Stil */
+/* Footer im Koki-Stil */
 .mo-footer{--navy:#0F8FB0;--navy-deep:#0E3A5B;--coral:#FFC83D;--txt:rgba(255,255,255,.92);--txt-dim:rgba(255,255,255,.75);background:linear-gradient(180deg,#0F8FB0 0%,#0E3A5B 75%)!important;font-family:'Nunito',system-ui,sans-serif!important}
 .mo-footer .ft-wave{background:#F2FBFD!important}.mo-footer .ft-wave svg path{fill:#0F8FB0!important}
 .mo-footer :is(h2,.ft-name){font-family:'Fredoka','Nunito',sans-serif!important;color:#FFC83D!important;letter-spacing:0!important}

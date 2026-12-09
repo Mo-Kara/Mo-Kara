@@ -1,11 +1,11 @@
 (function(){try{
-// Kursseiten im Blubbi-Stil: Blubbi im Hero, Preise + Buchen zuerst, lange Texte eingeklappt (bleiben für Google im HTML)
+// Kursseiten im Koki-Stil: Koki im Hero, Preise + Buchen zuerst, lange Texte eingeklappt (bleiben für Google im HTML)
 var C=[
- {root:'.iw',h1:'.iw-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 5 Tage mit Mo – und am 5. Tag gibt’s eine <b>Medaille</b>!',
+ {root:'.iw',h1:'.iw-hero h1',say:'Hi, ich bin <b>Koki</b>! 5 Tage mit Mo – und am 5. Tag gibt’s eine <b>Medaille</b>!',
   first:['#preise','#wochen','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.iw-alt'],label:'Mehr zur Intensivwoche: Ablauf, Coach & häufige Fragen'},
- {root:'.fx',h1:'.fx-hero h1',say:'Hi, ich bin <b>Blubbi</b>! Mit dem Flex-Pass wählst <b>du</b> deine Schwimmtage selbst.',
+ {root:'.fx',h1:'.fx-hero h1',say:'Hi, ich bin <b>Koki</b>! Mit dem Flex-Pass wählst <b>du</b> deine Schwimmtage selbst.',
   first:['#preise','#buchen'],fold:['.fx-trust','.fx-pil','.fx-steps','#mo-app','.fx-faq'],label:'Mehr zum Flex-Pass: So funktioniert’s, Regeln & App'},
- {root:'.st',h1:'.st-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 4 Sonntage hintereinander – immer zur gleichen Zeit mit Mo.',
+ {root:'.st',h1:'.st-hero h1',say:'Hi, ich bin <b>Koki</b>! 4 Sonntage hintereinander – immer zur gleichen Zeit mit Mo.',
   first:['#preise','#termine','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.st-alt'],label:'Mehr zum Sonntagstraining: Ablauf, Coach & häufige Fragen'}
 ];
 C.forEach(function(c){var r=document.querySelector(c.root);if(!r||r.querySelector('.bb-hero'))return;

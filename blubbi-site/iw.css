@@ -1,4 +1,4 @@
-/* Intensivwoche im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
+/* Intensivwoche im Koki-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
 .iw{--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 .iw :is(h1,h2,h3,.h2,.btn,.eye,.tag,.badge,.price,.facts b,.lbl){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .iw :is(p,li,a,span,td,th,figcaption,blockquote,div,summary,small){font-family:'Nunito',system-ui,sans-serif}

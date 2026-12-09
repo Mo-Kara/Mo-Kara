@@ -1,5 +1,5 @@
 <?php
-// Blubbi-Stil für Kursseiten (Mo 09.12.2026): Intensivwoche (11322, LIVE 9.12.), Flex-Pass (31681, LIVE 9.12.), Sonntagstraining (31680, LIVE 9.12.), Semesterkurs (21527, LIVE 9.12.), Winter-Pass (37805, LIVE 9.12.), Gratkorn (38797, LIVE 9.12.). Optik wie Startseite, Preise + Buchen zuerst, lange Texte eingeklappt. Inhalte/Buchung unverändert. Undo = Snippet deaktivieren.
+// Koki-Stil für Kursseiten (Mo 09.12.2026): Intensivwoche (11322, LIVE 9.12.), Flex-Pass (31681, LIVE 9.12.), Sonntagstraining (31680, LIVE 9.12.), Semesterkurs (21527, LIVE 9.12.), Winter-Pass (37805, LIVE 9.12.), Gratkorn (38797, LIVE 9.12.). Optik wie Startseite, Preise + Buchen zuerst, lange Texte eingeklappt. Inhalte/Buchung unverändert. Undo = Snippet deaktivieren.
 // shortcut: Schriften als base64 inline (~92 KB) wie Snippet 42327; bei vielen Seiten als Dateien hochladen.
 add_action( 'wp_head', function () {
 	if ( ! is_page( array( 11322, 42393, 31681, 42432, 31680, 42476, 21527, 42502, 37805, 42525, 38797, 42550 ) ) ) { return; }
@@ -33,7 +33,7 @@ add_action( 'wp_head', function () {
 .bb-foot p{margin:0;background:#fff;color:#0E3A5B;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;padding:10px 16px;border-radius:20px;box-shadow:0 6px 0 rgba(14,58,91,.25)}
 @media(max-width:640px){.bb-hero{gap:8px;margin-bottom:12px}.bb-hero svg{width:78px}.bb-say{font-size:.86rem!important;padding:9px 12px!important;border-radius:18px!important;max-width:240px}}
 .mo-footer .ft-tag{display:none!important}
-/* Intensivwoche im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
+/* Intensivwoche im Koki-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
 .iw{--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 .iw :is(h1,h2,h3,.h2,.btn,.eye,.tag,.badge,.price,.facts b,.lbl){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .iw :is(p,li,a,span,td,th,figcaption,blockquote,div,summary,small){font-family:'Nunito',system-ui,sans-serif}
@@ -79,7 +79,7 @@ add_action( 'wp_head', function () {
 .iw .bb-more .sec{padding:48px 0}
 .iw-hero h1{line-height:1.12!important}@media(max-width:640px){.iw-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
 
-/* Flex-Pass im Blubbi-Stil (Mo 09.12.2026) */
+/* Flex-Pass im Koki-Stil (Mo 09.12.2026) */
 .fx{--fx-ink:#0E3A5B;--fx-navy:#0E3A5B;--fx-gold:#FFC83D;--fx-gold-l:#FFD96E;--fx-ivory:#F2FBFD;--fx-line:#CDEFF5;--fx-mut:#3F6178;font-family:'Nunito',system-ui,sans-serif!important}
 .fx :is(h1,h2,h3,.fx-h2,.fx-btn,.fx-eye,.fx-pt,.fx-sel,.fx-row b,.fx-cn){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .fx :is(p,li,a,span,div,summary,small){font-family:'Nunito',system-ui,sans-serif}
@@ -117,7 +117,7 @@ add_action( 'wp_head', function () {
 @media(max-width:640px){.fx-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
 .fx-pc:last-child:not(.fx-dark){background:#DDF3FF!important}
 
-/* Sonntagstraining im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
+/* Sonntagstraining im Koki-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
 .st{--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 .st :is(h1,h2,h3,.h2,.btn,.eye,.tag,.badge,.price,.facts b,.lbl){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .st :is(p,li,a,span,td,th,figcaption,blockquote,div,summary,small){font-family:'Nunito',system-ui,sans-serif}
@@ -163,7 +163,7 @@ add_action( 'wp_head', function () {
 .st .bb-more .sec{padding:48px 0}
 .st-hero h1{line-height:1.12!important}@media(max-width:640px){.st-hero h1{font-size:1.9rem!important;line-height:1.15!important}}
 
-/* Semesterkurs im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
+/* Semesterkurs im Koki-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
 .mo-sem-page{--navy:#0E3A5B;--navy-deep:#0E3A5B;--ink:#0E3A5B;--teal:#12B5CB;--teal-dark:#0F8FB0;--sky:#F2FBFD;--line:#CDEFF5;--coral:#FFC83D;--muted:#3F6178;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 .mo-sem-page :is(h1,h2,h3,.btn,.hero-badge,.pc-title,.pc-price strong,.pg-clock b,.when-value,.logo-text){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .mo-sem-page :is(h1,h2,h3){font-weight:700!important}
@@ -210,7 +210,7 @@ add_action( 'wp_head', function () {
 .mo-sem-page .bb-more section{padding:40px 0}
 @media(max-width:640px){.mo-sem-page .hero h1{font-size:2.3rem!important}.mo-sem-page section{padding:44px 0}}
 
-/* Winter-Pass im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
+/* Winter-Pass im Koki-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
 .wx{--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 .wx :is(h1,h2,h3,.h2,.btn,.eye,.tag,.badge,.price,.facts b,.lbl){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .wx :is(p,li,a,span,td,th,figcaption,blockquote,div,summary,small){font-family:'Nunito',system-ui,sans-serif}
@@ -263,7 +263,7 @@ add_action( 'wp_head', function () {
 .wx-pr .rule{border:2px solid #FFC83D!important;border-radius:24px!important;background:#FFF8E1!important}
 .wx-pr .rule b{color:#0E3A5B!important}.wx-pr .rule p{color:#3F6178!important}
 
-/* Gratkorn im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Anmeldung unverändert. */
+/* Gratkorn im Koki-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Anmeldung unverändert. */
 .gp{--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
 .gp :is(h1,h2,h3,.h2,.btn,.eye,.pill,.price b,.facts b){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .gp :is(p,li,a,span,small,div,summary){font-family:'Nunito',system-ui,sans-serif}
@@ -310,19 +310,19 @@ add_action( 'wp_footer', function () {
 	echo <<<'BBCJS'
 <script id="mo-bbc-js">(function(){window.SVGF='<svg width="84" height="67" role="img" aria-hidden="true" viewBox="0 0 400 320" style="overflow:visible"><g transform=""><path d="M70 160 L0 90 Q-8 160 0 230 Z" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><path d="M170 60 Q215 -5 270 45" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><ellipse cx="215" cy="165" rx="160" ry="120" fill="#FF6F59" stroke="#0E3A5B" stroke-width="10"/><path d="M120 120 Q100 165 120 210 M150 110 Q128 165 150 220" stroke="#FF9A85" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="245" rx="38" ry="18" fill="#FFC83D" stroke="#0E3A5B" stroke-width="8" transform="rotate(-20 200 245)"/><path d="M190 105 L370 105" stroke="#0E3A5B" stroke-width="14"/><circle cx="290" cy="130" r="52" fill="#fff" stroke="#0E3A5B" stroke-width="10"/><circle cx="290" cy="130" r="40" fill="#BDF0F7" stroke="#12B5CB" stroke-width="8"/><circle cx="298" cy="135" r="18" fill="#0E3A5B"/><circle cx="305" cy="127" r="6" fill="#fff"/><path d="M300 215 Q340 235 362 200" stroke="#0E3A5B" stroke-width="10" fill="#fff" stroke-linecap="round"/><circle cx="245" cy="200" r="14" fill="#FF9A85"/></g></svg>';try{var fw=document.querySelector('.mo-footer .ft-wrap');if(fw&&!document.querySelector('.bb-foot')){var f=document.createElement('div');f.className='bb-foot';f.innerHTML=SVGF+'<p>Bis bald im Wasser! 🫧</p>';fw.parentNode.insertBefore(f,fw);}}catch(x){}})();
 (function(){try{
-// Kursseiten im Blubbi-Stil: Blubbi im Hero, Preise + Buchen zuerst, lange Texte eingeklappt (bleiben für Google im HTML)
+// Kursseiten im Koki-Stil: Koki im Hero, Preise + Buchen zuerst, lange Texte eingeklappt (bleiben für Google im HTML)
 var C=[
- {root:'.iw',h1:'.iw-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 5 Tage mit Mo – und am 5. Tag gibt’s eine <b>Medaille</b>!',
+ {root:'.iw',h1:'.iw-hero h1',say:'Hi, ich bin <b>Koki</b>! 5 Tage mit Mo – und am 5. Tag gibt’s eine <b>Medaille</b>!',
   first:['#preise','#wochen','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.iw-alt'],label:'Mehr zur Intensivwoche: Ablauf, Coach & häufige Fragen'},
- {root:'.fx',h1:'.fx-hero h1',say:'Hi, ich bin <b>Blubbi</b>! Mit dem Flex-Pass wählst <b>du</b> deine Schwimmtage selbst.',
+ {root:'.fx',h1:'.fx-hero h1',say:'Hi, ich bin <b>Koki</b>! Mit dem Flex-Pass wählst <b>du</b> deine Schwimmtage selbst.',
   first:['#preise','#buchen'],fold:['.fx-trust','.fx-pil','.fx-steps','#mo-app','.fx-faq'],label:'Mehr zum Flex-Pass: So funktioniert’s, Regeln & App'},
- {root:'.st',h1:'.st-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 4 Sonntage hintereinander – immer zur gleichen Zeit mit Mo.',
+ {root:'.st',h1:'.st-hero h1',say:'Hi, ich bin <b>Koki</b>! 4 Sonntage hintereinander – immer zur gleichen Zeit mit Mo.',
   first:['#preise','#termine','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.st-alt'],label:'Mehr zum Sonntagstraining: Ablauf, Coach & häufige Fragen'},
- {root:'.mo-sem-page',h1:'.hero h1',say:'Hi, ich bin <b>Blubbi</b>! 12 Dienstage mit Mo – Schritt für Schritt zum <b>Frühschwimmer</b>.',
+ {root:'.mo-sem-page',h1:'.hero h1',say:'Hi, ich bin <b>Koki</b>! 12 Dienstage mit Mo – Schritt für Schritt zum <b>Frühschwimmer</b>.',
   first:['#preise','#termine','#anmeldung'],fold:['#regeln'],label:'Kursregeln im Detail'},
- {root:'.wx',h1:'.wx-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 10 Einheiten bis Ende März – damit <b>du</b> im Winter weiter schwimmst!',
+ {root:'.wx',h1:'.wx-hero h1',say:'Hi, ich bin <b>Koki</b>! 10 Einheiten bis Ende März – damit <b>du</b> im Winter weiter schwimmst!',
   first:['#preise','#geschenk','#termine','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.wx-alt'],label:'Mehr zum Winter-Pass: Ablauf, Coach & häufige Fragen'},
- {root:'.gp',h1:'.gp-hero h1',say:'Hi, ich bin <b>Blubbi</b>! Neu in Gratkorn: kleine Gruppen mit max. 5 Kindern – mit Medaille!',
+ {root:'.gp',h1:'.gp-hero h1',say:'Hi, ich bin <b>Koki</b>! Neu in Gratkorn: kleine Gruppen mit max. 5 Kindern – mit Medaille!',
   first:['#kurse','#erwachsene','#anmeldung','#bewertungen'],fold:['#qualitaet','#team','#ablauf','#platz','#umgebung','#faq'],label:'Mehr zu Gratkorn: Qualität, Coach, Ablauf & häufige Fragen'}
 ];
 C.forEach(function(c){var r=document.querySelector(c.root);if(!r||r.querySelector('.bb-hero'))return;

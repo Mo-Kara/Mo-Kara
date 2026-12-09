@@ -1,4 +1,4 @@
-/* Flex-Pass im Blubbi-Stil (Mo 09.12.2026) */
+/* Flex-Pass im Koki-Stil (Mo 09.12.2026) */
 .fx{--fx-ink:#0E3A5B;--fx-navy:#0E3A5B;--fx-gold:#FFC83D;--fx-gold-l:#FFD96E;--fx-ivory:#F2FBFD;--fx-line:#CDEFF5;--fx-mut:#3F6178;font-family:'Nunito',system-ui,sans-serif!important}
 .fx :is(h1,h2,h3,.fx-h2,.fx-btn,.fx-eye,.fx-pt,.fx-sel,.fx-row b,.fx-cn){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
 .fx :is(p,li,a,span,div,summary,small){font-family:'Nunito',system-ui,sans-serif}
