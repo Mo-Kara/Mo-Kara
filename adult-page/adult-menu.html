@@ -1,0 +1,19 @@
+<script>
+/* Erwachsenen-Seite: Menü nur mit Erwachsenen-Kursen (Mo 9.12.2026). Baut nur hier das von WPCode 41258 erzeugte Menü um. */
+(function(){try{
+var B='https://schwimmschulemo.at',n=0;
+var DD=[['/buchen/?kurs=flex&paket=29','Probestunde (45 Min)'],['/buchen/?kurs=flex','Flex-Pass'],['/buchen/?kurs=intensiv','Intensivwoche (5 Tage)'],['/buchen/?kurs=sonntag','Sonntagstraining'],['/schwimmkurse-gratkorn/','Gruppenkurse Gratkorn']];
+function fix(){
+ [].forEach.call(document.querySelectorAll('ul[data-nav5]:not([data-adult])'),function(ul){
+  var first=ul.querySelector(':scope > li > a[href$="/schwimmkurse-kinder-graz/"]');
+  if(first){first.setAttribute('href',location.pathname.indexOf('/privatkurse-fuer-erwachsene/')===0?location.href.split('#')[0]:B+'/privatkurse-fuer-erwachsene/');first.textContent='Erwachsene';first.className='active';first.setAttribute('aria-current','page');}
+  var dd=ul.querySelector('.mo-dd');
+  if(dd){var top=dd.querySelector('.mo-dd-top');if(top)top.textContent='Kurse für Erwachsene';dd.classList.add('is-active');
+   var sub=dd.querySelector('ul');if(sub)sub.innerHTML=DD.map(function(d){return '<li><a href="'+B+d[0].replace(/&/g,'&amp;')+'">'+d[1]+'</a></li>';}).join('');}
+  ul.setAttribute('data-adult','1');
+ });
+}
+var t=setInterval(function(){fix();if(++n>40)clearInterval(t);},150);
+document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
+}catch(e){}})();
+</script>
