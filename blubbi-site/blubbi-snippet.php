@@ -182,6 +182,7 @@ add_action( 'wp_head', function () {
 .hm-hero .hm-who.bb-hw{background:none!important;padding:0!important;margin:0!important;align-self:center;color:#0E3A5B}
 .hm-hero .hm-who.bb-hw .w{padding:0!important;max-width:none!important;width:auto!important;margin:0!important}
 .hm-hero .hm-who.bb-hw .row{grid-template-columns:1fr!important}
+@media (max-width:767px){.hm-hero .hm-who.bb-hw{margin-top:36px!important}}
 @media (max-width:767px){#angebote .o.bb-flip:not(.on) .bb-b,#angebote .o.bb-flip.on .bb-f{display:none!important}#angebote .o.bb-flip .bb-b,#angebote .o.bb-flip.on .bb-in{transform:none!important}}
 </style>
 BLUBBICSS;
