@@ -1,0 +1,48 @@
+<!-- Koki video Gratkorn (Mo 09.12.2026, shows itself from 01.01.2027 10:05 Vienna, YouTube goes public 10:00): click-to-play, nothing loads from YouTube before the click (no cookies, no slow page). youtube-nocookie on click. Moves itself under the reviews. -->
+<section class="kv-box" data-yt="CA6vwUe4klU" data-ab="2027-01-01T10:05:00+01:00" hidden aria-label="Video mit Koki">
+<style>
+.kv-box{padding:56px 20px!important;background:linear-gradient(180deg,#E9F9FC,#fff)}
+.kv-box .kv-in{max-width:860px;margin:0 auto;text-align:center}
+.kv-box .kv-k{display:inline-block;font:700 13px/1 Nunito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C99A12;margin-bottom:10px}
+.kv-box h2{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;color:#0E3A5B;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 22px}
+.kv-box .kv-p{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:24px;overflow:hidden;cursor:pointer;padding:0;background:radial-gradient(circle at 30% 30%,#5ED6E6,#12B5CB 45%,#0E7F95);box-shadow:0 10px 0 #0E3A5B22,0 18px 40px rgba(14,58,91,.18)}
+.kv-box .kv-p svg.kv-f{position:absolute;left:7%;bottom:8%;width:18%;max-width:150px;transform:rotate(-8deg)}
+.kv-box .kv-pl{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:#FFC83D;box-shadow:0 6px 0 #C99A12;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.kv-box .kv-pl:after{content:"";margin-left:8px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #0E3A5B}
+.kv-box .kv-p:hover .kv-pl,.kv-box .kv-p:focus-visible .kv-pl{transform:translate(-50%,-50%) scale(1.08)}
+.kv-box .kv-p:focus-visible{outline:4px solid #FF6F59;outline-offset:4px}
+.kv-box .kv-t{position:absolute;left:0;right:0;bottom:7%;font:700 clamp(16px,2.4vw,22px)/1.2 Fredoka,Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #0E3A5B55}
+.kv-box iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:24px}
+.kv-box .kv-n{margin:12px 0 0;font:13px/1.4 Nunito,system-ui,sans-serif;color:#4A6478}
+@media (max-width:767px){.kv-box{padding:40px 16px!important}.kv-box .kv-pl{width:64px;height:64px}.kv-box .kv-pl:after{border-width:12px 0 12px 20px}}
+</style>
+<div class="kv-in">
+<span class="kv-k">Video</span>
+<h2>Koki zeigt Ihnen den Gruppenkurs in Gratkorn</h2>
+<button type="button" class="kv-p" aria-label="Video abspielen">
+<svg class="kv-f" viewBox="0 0 44 32" aria-hidden="true"><path d="M8 16 0 6v20z" fill="#FF6F59"/><ellipse cx="25" cy="16" rx="17" ry="13" fill="#FF6F59"/><circle cx="31" cy="12" r="5" fill="#fff" stroke="#0E3A5B" stroke-width="2"/><circle cx="32" cy="12" r="2" fill="#0E3A5B"/></svg>
+<span class="kv-pl"></span>
+<span class="kv-t">Video ansehen ▶</span>
+</button>
+<p class="kv-n">Das Video kommt von YouTube und lädt erst nach Ihrem Klick.</p>
+</div>
+<script>
+(function(){
+  var box = document.currentScript.closest('.kv-box'), id = box.getAttribute('data-yt'), ab = box.getAttribute('data-ab');
+  if (ab && Date.now() < Date.parse(ab)) { box.remove(); return; } // Mo: Gratkorn video goes online 01.01.2027 (works on cached pages too)
+  box.hidden = false;
+  box.querySelector('.kv-p').addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'Video mit Koki'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    this.replaceWith(f);
+    if (window.gtag) gtag('event', 'video_play', { video_id: id });
+  });
+  // place under the reviews (the Koki layer reorders sections on load)
+  function place(){ var r = document.querySelector('.hm-rev') || document.querySelector('.kd-rev') || document.querySelector('.gp-rev'); if (!r) return;
+    var t = r.closest('.kd') || r; if (t.nextElementSibling !== box) t.after(box); }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(place, 0); });
+  addEventListener('load', place);
+})();
+</script>
+</section>
