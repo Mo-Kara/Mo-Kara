@@ -168,3 +168,12 @@
 #angebote .o a.bb-learn{display:inline-block!important;background:none!important;box-shadow:none!important;padding:8px 2px 0!important;margin:0!important;color:var(--ot)!important;font-weight:700;font-size:.88rem;text-decoration:underline!important;text-underline-offset:3px;border-radius:0!important;min-width:0}
 
 #angebote .bb-b ul{font-size:.84rem!important;line-height:1.4!important}#angebote .bb-b li{padding:3px 0 3px 22px!important}
+
+/* Mo 9.12.2026: Intensiv-Wochen als Liste; Handy: Karten ohne Leerraum, Kurs-Box im Hero nur Desktop */
+#angebote .bb-b .bb-wk{display:block;padding-left:14px;position:relative}#angebote .bb-b .bb-wk:before{content:"•";position:absolute;left:2px}
+/* Mo 9.12.2026: Alterskarten statt Kurs-Box im Hero (Desktop + Handy) */
+.hm-hero .pc{display:none!important}
+.hm-hero .hm-who.bb-hw{background:none!important;padding:0!important;margin:0!important;align-self:center;color:#0E3A5B}
+.hm-hero .hm-who.bb-hw .w{padding:0!important;max-width:none!important;width:auto!important;margin:0!important}
+.hm-hero .hm-who.bb-hw .row{grid-template-columns:1fr!important}
+@media (max-width:767px){#angebote .o.bb-flip:not(.on) .bb-b,#angebote .o.bb-flip.on .bb-f{display:none!important}#angebote .o.bb-flip .bb-b,#angebote .o.bb-flip.on .bb-in{transform:none!important}}
