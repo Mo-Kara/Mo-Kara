@@ -1,0 +1,45 @@
+/* Sonntagstraining im Blubbi-Stil (Mo 09.12.2026). Nur Optik + Reihenfolge; Inhalte, Preise, Buchung unverändert. */
+.st{--ink:#0E3A5B;--navy:#0E3A5B;--gold:#FFC83D;--gold-l:#FFD96E;--ivory:#F2FBFD;--line:#CDEFF5;--mut:#3F6178;--sea:#0F8FB0;font-family:'Nunito',system-ui,-apple-system,sans-serif!important}
+.st :is(h1,h2,h3,.h2,.btn,.eye,.tag,.badge,.price,.facts b,.lbl){font-family:'Fredoka','Nunito',system-ui,sans-serif!important;letter-spacing:0!important}
+.st :is(p,li,a,span,td,th,figcaption,blockquote,div,summary,small){font-family:'Nunito',system-ui,sans-serif}
+.st :is(h1,h2,h3,.h2){font-weight:700!important}
+.st .eye{color:#0F8FB0!important;letter-spacing:.1em!important}
+.st-hero{background:linear-gradient(180deg,#5AD0E0 0%,#12B5CB 55%,#0F8FB0 100%)!important;position:relative;overflow:hidden}
+.st-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:#F2FBFD;-webkit-mask:radial-gradient(40px 26px at 40px 0,#0000 98%,#000) 0 0/80px 46px repeat-x;mask:radial-gradient(40px 26px at 40px 0,#0000 98%,#000) 0 0/80px 46px repeat-x}
+.st-hero .w{position:relative;z-index:1}
+.st-hero h1{text-shadow:0 3px 0 rgba(14,58,91,.22)}
+.st-hero h1 em{background:none!important;-webkit-text-fill-color:#FFC83D;color:#FFC83D!important}
+.st-hero .badge{background:#FFC83D!important;color:#0E3A5B!important;border:0!important;font-weight:700}
+.st-hero .lead{display:none}
+.st-hero .facts{border-top-color:rgba(255,255,255,.35)!important}
+.st-hero .facts b{color:#FFC83D!important;text-shadow:0 2px 0 rgba(14,58,91,.25)}
+.st-hero .facts span{color:#fff!important}
+.st-hero nav,.st-hero nav a,.st-hero .crumb,.st-hero .crumb a{color:rgba(255,255,255,.9)!important}
+.st .btn.gold,.st-pr .o.feat>a,.st-bar .p{background:#FFC83D!important;color:#0E3A5B!important;border:0!important;border-radius:999px!important;box-shadow:0 5px 0 #E0A800!important;font-family:'Fredoka','Nunito',sans-serif!important;font-weight:600!important}
+.st .btn.ghost{border:2px solid #fff!important;color:#fff!important;background:rgba(255,255,255,.12)!important;border-radius:999px!important}
+.st-wk{background:#fff!important;border:0!important;border-radius:28px!important;box-shadow:0 8px 0 rgba(14,58,91,.18),0 24px 50px rgba(14,58,91,.2)!important}
+.st-wk a{border:2px solid #CDEFF5!important;border-radius:18px!important}
+.st-pr{background:#F2FBFD!important}
+.st-pr .o{border:0!important;border-radius:28px!important;box-shadow:0 6px 0 rgba(14,58,91,.08)!important;background:#DDF3FF!important}
+.st-pr .o:first-child{background:#FFE3DC!important}
+.st-pr .o.feat{background:#FFF1C2!important;border:3px solid #FFC83D!important}
+.st-pr .o>a{border-radius:999px!important;background:#fff!important;border:2px solid #0E3A5B!important;color:#0E3A5B!important}
+.st-pr .o.feat>a{border:0!important}
+.st-pr .share{background:linear-gradient(135deg,#12B5CB,#0F8FB0)!important;border-radius:28px!important}
+.st-pr .incl{border:2px solid #CDEFF5!important;border-radius:28px!important}
+.st-book{background:linear-gradient(180deg,#E3F7FA,#fff)!important}
+.st-book .wks div{border:2px solid #CDEFF5!important;border-radius:20px!important}
+.st-rev{background:#fff!important}
+.st-rev figure{border:2px solid #CDEFF5!important;border-radius:24px!important}
+.st-rev figure.big{border-color:#FFC83D!important;background:#FFF8E1!important}
+.st-rev .score{background:#F2FBFD!important;border-color:#CDEFF5!important}
+.st-mo,.st-why{background:#F2FBFD!important}
+.st-days li,.st-mo li,.st-faq details,.st-cmp{border:2px solid #CDEFF5!important;border-radius:22px!important}
+.st-days li.fin{background:linear-gradient(160deg,#12B5CB,#0F8FB0)!important}
+.st-cmp .bar.int i{background:#FFC83D!important}
+.st-why li::before{background:#12B5CB!important;color:#fff!important}
+.st-end{background:linear-gradient(160deg,#12B5CB,#0E3A5B)!important}
+.st-bar{background:rgba(14,58,91,.96)!important}
+.st .bb-more{background:#F2FBFD}
+.st .bb-more .sec{padding:48px 0}
+.st-hero h1{line-height:1.12!important}@media(max-width:640px){.st-hero h1{font-size:1.9rem!important;line-height:1.15!important}}

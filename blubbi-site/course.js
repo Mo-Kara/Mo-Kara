@@ -4,7 +4,9 @@ var C=[
  {root:'.iw',h1:'.iw-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 5 Tage mit Mo – und am 5. Tag gibt’s eine <b>Medaille</b>!',
   first:['#preise','#wochen','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.iw-alt'],label:'Mehr zur Intensivwoche: Ablauf, Coach & häufige Fragen'},
  {root:'.fx',h1:'.fx-hero h1',say:'Hi, ich bin <b>Blubbi</b>! Mit dem Flex-Pass wählst <b>du</b> deine Schwimmtage selbst.',
-  first:['#preise','#buchen'],fold:['.fx-trust','.fx-pil','.fx-steps','#mo-app','.fx-faq'],label:'Mehr zum Flex-Pass: So funktioniert’s, Regeln & App'}
+  first:['#preise','#buchen'],fold:['.fx-trust','.fx-pil','.fx-steps','#mo-app','.fx-faq'],label:'Mehr zum Flex-Pass: So funktioniert’s, Regeln & App'},
+ {root:'.st',h1:'.st-hero h1',say:'Hi, ich bin <b>Blubbi</b>! 4 Sonntage hintereinander – immer zur gleichen Zeit mit Mo.',
+  first:['#preise','#termine','#bewertungen'],fold:['#warum','#ablauf','#mo','#faq','.st-alt'],label:'Mehr zum Sonntagstraining: Ablauf, Coach & häufige Fragen'}
 ];
 C.forEach(function(c){var r=document.querySelector(c.root);if(!r||r.querySelector('.bb-hero'))return;
  var h=r.querySelector(c.h1);if(h){var d=document.createElement('div');d.className='bb-hero';d.innerHTML=SVGF+'<p class="bb-say">'+c.say+'</p>';
@@ -17,5 +19,5 @@ C.forEach(function(c){var r=document.querySelector(c.root);if(!r||r.querySelecto
  window.addEventListener('hashchange',openHash);openHash();
  document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(id&&m.querySelector('#'+CSS.escape(id)))m.open=true;},true);
 });
-document.querySelectorAll('.iw-rev .score small,.iw-hero .facts span').forEach(function(s){s.textContent=s.textContent.replace(/36 (Google-)?Bewertungen( auf Google)?/,'Bewertungen auf Google')});
+document.querySelectorAll('.iw-rev .score,.iw-hero .facts,.st-rev .score,.st-hero .facts').forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/36 (Google-)?Bewertungen( auf Google)?/,'Bewertungen auf Google');});
 }catch(x){}})();
