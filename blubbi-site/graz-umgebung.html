@@ -1,0 +1,94 @@
+<style>
+.gu{--t:#12B5CB;--y:#FFC83D;--c:#FF6F59;--n:#0E3A5B;--bg:#F2FBFD;font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--n);line-height:1.6}
+.gu *{box-sizing:border-box}.gu .w{max-width:1100px;margin:0 auto;padding:0 20px}
+.gu h1,.gu h2,.gu h3{font-family:Fredoka,Nunito,system-ui,sans-serif;color:var(--n);line-height:1.2;margin:0 0 12px}
+.gu-hero{background:linear-gradient(180deg,#5FD8E8 0%,#12B5CB 45%,#0F8FB0 100%);color:#fff;padding:48px 0 64px;position:relative;overflow:hidden}
+.gu-hero:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-1px;height:40px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.gu-hero h1{color:#fff;font-size:clamp(2rem,4.6vw,3.2rem);text-shadow:0 3px 0 rgba(14,58,91,.25)}.gu-hero h1 em{font-style:normal;color:var(--y)}
+.gu-eye{display:inline-block;background:var(--y);color:var(--n);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:999px;transform:rotate(-2deg);margin-bottom:16px}
+.gu-say{display:flex;align-items:center;gap:14px;margin:0 0 18px}.gu-say p{background:#fff;color:var(--n);border-radius:22px;padding:12px 16px;margin:0;font-weight:700;max-width:420px;box-shadow:0 6px 0 rgba(14,58,91,.15)}.gu-say b{color:var(--c)}
+.gu-lead{font-size:1.15rem;font-weight:600;max-width:720px}
+.gu-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.gu a.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none!important;box-shadow:0 5px 0 rgba(14,58,91,.25)}
+.gu a.btn.y{background:var(--y);color:var(--n)!important}.gu a.btn.n{background:var(--n);color:#fff!important}.gu a.btn.g{background:transparent;color:#fff!important;border:2px solid #fff;box-shadow:none}
+.gu-sec{background:var(--bg);padding:52px 0}.gu-sec.w2{background:#fff}
+.gu-sub{max-width:760px;margin:0 0 26px;font-size:1.05rem}
+.gu-two{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.gu-card{background:#fff;border:2px solid #CDEFF5;border-radius:28px;padding:26px;box-shadow:0 10px 0 rgba(14,58,91,.10);display:flex;flex-direction:column}
+.gu-card.a{background:#FFF6D6;border-color:#FFE08A}.gu-card.b{background:#E6F8FB}
+.gu-card .tag{font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.gu-card ul{list-style:none;margin:10px 0 18px;padding:0;flex:1}.gu-card li{padding:5px 0 5px 26px;position:relative}.gu-card li:before{content:"🫧";position:absolute;left:0;font-size:.85rem;top:6px}
+.gu-card .btns{display:flex;flex-wrap:wrap;gap:10px}
+.gu-tab{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:20px;overflow:hidden;border:2px solid #CDEFF5}
+.gu-tab th,.gu-tab td{padding:12px 16px;text-align:left;border-bottom:1px solid #E3F4F8;vertical-align:top}.gu-tab th{background:var(--n);color:#fff;font-family:Fredoka,Nunito,sans-serif}
+.gu-tab tr:last-child td{border-bottom:0}
+.gu-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.gu-steps div{background:#fff;border-radius:22px;padding:20px;border:2px solid #CDEFF5}.gu-steps b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:1.1rem;margin-bottom:4px}
+.gu-steps div:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);font-weight:800;margin-bottom:8px}
+.gu details{background:#fff;border:2px solid #CDEFF5;border-radius:20px;padding:14px 18px;margin:0 0 10px}.gu summary{cursor:pointer;font-weight:800}
+.gu-end{background:var(--n);color:#fff;padding:48px 0;text-align:center}.gu-end h2{color:#fff}.gu-end .gu-ctas{justify-content:center}
+.gu a.tl{color:#0F8FB0;font-weight:800}
+@media(max-width:800px){.gu-two,.gu-steps{grid-template-columns:1fr}.gu-tab th:nth-child(3),.gu-tab td:nth-child(3){display:none}}
+</style>
+<div class="gu">
+<section class="gu-hero"><div class="w">
+ <div class="gu-say"><svg width="120" height="96" aria-hidden="true" viewBox="0 0 400 320" style="overflow:visible"><g transform=""><path d="M70 160 L0 90 Q-8 160 0 230 Z" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><path d="M170 60 Q215 -5 270 45" fill="#FFC83D" stroke="#0E3A5B" stroke-width="10" stroke-linejoin="round"/><ellipse cx="215" cy="165" rx="160" ry="120" fill="#FF6F59" stroke="#0E3A5B" stroke-width="10"/><path d="M120 120 Q100 165 120 210 M150 110 Q128 165 150 220" stroke="#FF9A85" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="245" rx="38" ry="18" fill="#FFC83D" stroke="#0E3A5B" stroke-width="8" transform="rotate(-20 200 245)"/><path d="M190 105 L370 105" stroke="#0E3A5B" stroke-width="14"/><circle cx="290" cy="130" r="52" fill="#fff" stroke="#0E3A5B" stroke-width="10"/><circle cx="290" cy="130" r="40" fill="#BDF0F7" stroke="#12B5CB" stroke-width="8"/><circle cx="298" cy="135" r="18" fill="#0E3A5B"/><circle cx="305" cy="127" r="6" fill="#fff"/><path d="M300 215 Q340 235 362 200" stroke="#0E3A5B" stroke-width="10" fill="#fff" stroke-linecap="round"/><circle cx="245" cy="200" r="14" fill="#FF9A85"/></g></svg><p>Hi, ich bin <b>Koki</b>! Egal ob Hart, Feldkirchen oder Gratkorn – mit Mo lernst du schwimmen.</p></div>
+ <span class="gu-eye">Graz-Umgebung · Kinder ab 3 Jahren</span>
+ <h1>Schwimmkurs für Kinder in Graz-Umgebung – <em>privat in Graz oder in der Gruppe in Gratkorn</em></h1>
+ <p class="gu-lead">Sie wohnen in Hart bei Graz, Feldkirchen, Seiersberg, Gratkorn oder Gratwein-Straßengel? Ihr Kind lernt bei uns schwimmen – entweder in Privatstunden im Bad zur Sonne in Graz oder in Kleingruppen mit max. 5 Kindern im Hallenbad Gratkorn.</p>
+ <div class="gu-ctas"><a class="btn y" href="/buchen/?kurs=flex&amp;paket=28" data-cta="gu_hero_probe">Probestunde ab 35 €</a><a class="btn g" href="#angebote" data-cta="gu_hero_angebote">Welches Angebot passt? ↓</a></div>
+</div></section>
+
+<section class="gu-sec" id="angebote"><div class="w">
+ <h2>Zwei Wege zum sicheren Schwimmen</h2>
+ <p class="gu-sub">Wichtig zu wissen: Privatstunden gibt es nur in Graz (Bad zur Sonne). Im Hallenbad Gratkorn unterrichten wir nur Gruppen.</p>
+ <div class="gu-two">
+  <div class="gu-card a"><span class="tag">Graz · Bad zur Sonne</span><h3>Privatstunden 1:1 oder zu zweit</h3>
+   <ul><li>Für Kinder ab 3 Jahren – auch mit Angst vor Wasser</li><li>Nur Ihr Kind und Mo im Wasser, max. 2 Kinder pro Stunde</li><li>Termine dienstags oder sonntags</li><li>Probestunde: 30 Min <b>35 €</b> (unter 7) · 45 Min <b>50 €</b></li><li>Danach: Flex-Pass, Intensivwoche oder Sonntagstraining</li><li>zzgl. Badeintritt</li></ul>
+   <div class="btns"><a class="btn n" href="/buchen/?kurs=flex&amp;paket=28" data-cta="gu_priv_probe">Probestunde buchen</a><a class="tl" href="/schwimmkurse-kinder-graz/">Alle Kinderkurse in Graz →</a></div></div>
+  <div class="gu-card b"><span class="tag">Gratkorn · Hallenbad</span><h3>Kleingruppen in den Ferien</h3>
+   <ul><li>Für Kinder ab 5 Jahren, max. 5 Kinder pro Gruppe</li><li>Intensivwoche: 5 Tage × 50 Min in den Semester- und Osterferien 2027</li><li>Zwei Gruppen nach Level: Anfänger und Fortgeschrittene</li><li>Frühbucherpreis <b>129 €</b> (danach 149 €), Eintritt inklusive</li><li>Bad exklusiv für die Gruppe – ohne Zuschauer</li></ul>
+   <div class="btns"><a class="btn n" href="/schwimmkurse-gratkorn/" data-cta="gu_gk">Termine in Gratkorn</a></div></div>
+ </div>
+</div></section>
+
+<section class="gu-sec w2"><div class="w">
+ <h2>Welcher Standort liegt für Sie näher?</h2>
+ <p class="gu-sub">Eine grobe Orientierung – entscheidend ist, ob Sie Privatstunden oder eine Gruppe möchten.</p>
+ <table class="gu-tab"><thead><tr><th>Sie wohnen in …</th><th>Naheliegend</th><th>Angebot dort</th></tr></thead><tbody>
+  <tr><td>Gratkorn, Gratwein-Straßengel</td><td>Hallenbad Gratkorn</td><td>Ferien-Gruppen für Kinder ab 5</td></tr>
+  <tr><td>Feldkirchen bei Graz, Seiersberg</td><td>Bad zur Sonne, Graz</td><td>Privatstunden ab 3 Jahren</td></tr>
+  <tr><td>Hart bei Graz</td><td>Bad zur Sonne, Graz</td><td>Privatstunden ab 3 Jahren</td></tr>
+  <tr><td>Graz (alle Bezirke)</td><td>Bad zur Sonne, Graz</td><td>Privatstunden ab 3 Jahren</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="gu-sec"><div class="w">
+ <h2>So starten Sie</h2>
+ <div class="gu-steps">
+  <div><b>Angebot wählen</b>Privatstunde in Graz oder Ferien-Gruppe in Gratkorn – je nach Alter und Wunsch.</div>
+  <div><b>Online buchen</b>Platz wählen und bezahlen. Die Bestätigung kommt sofort per E-Mail.</div>
+  <div><b>Fortschritt sehen</b>Nach jeder Einheit sehen Sie in der App, was geübt wurde – mit Stickern und Medaillen.</div>
+ </div>
+</div></section>
+
+<section class="gu-sec w2"><div class="w">
+ <h2>Häufige Fragen</h2>
+ <details><summary>Gibt es Privatstunden in Gratkorn?</summary><p>Nein. In Gratkorn bieten wir nur Gruppenkurse an. Privatstunden (allein oder zu zweit) finden im Bad zur Sonne in Graz statt.</p></details>
+ <details><summary>Ab welchem Alter kann mein Kind mitmachen?</summary><p>Privatstunden in Graz ab 3 Jahren. Die Ferien-Gruppen in Gratkorn sind für Kinder ab 5 Jahren.</p></details>
+ <details><summary>Was kostet der Einstieg?</summary><p>Die Probestunde in Graz kostet 35 € (30 Min, Kinder unter 7) oder 50 € (45 Min), zzgl. Badeintritt. Sie ist einmal pro Familie buchbar und wird nicht auf Pakete angerechnet. Die Gruppen-Intensivwoche in Gratkorn kostet 129 € (Frühbucher, danach 149 €), Eintritt inklusive.</p></details>
+ <details><summary>An welchen Tagen sind die Privatstunden?</summary><p>Dienstags und sonntags im Bad zur Sonne, Graz. Mit dem Flex-Pass buchen Sie die Termine selbst und können bis 24 Stunden vorher verschieben.</p></details>
+ <details><summary>Wer unterrichtet?</summary><p>Alle Kurse folgen dem Lernplan von Coach Mo, Sportwissenschaftler und Schwimmlehrer in Graz seit 2018 – mit den gleichen Zielen, Medaillen und dem Fortschritt in der App.</p></details>
+</div></section>
+
+<section class="gu-end"><div class="w">
+ <h2>Bereit für die erste Stunde?</h2>
+ <p>Kennenlernen, Level bestimmen, erster Erfolg – in Ihrem Tempo.</p>
+ <div class="gu-ctas"><a class="btn y" href="/buchen/?kurs=flex&amp;paket=28" data-cta="gu_end_probe">Probestunde in Graz buchen</a><a class="btn g" href="/schwimmkurse-gratkorn/" data-cta="gu_end_gk">Gruppen in Gratkorn</a></div>
+</div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Gibt es Privatstunden in Gratkorn?","acceptedAnswer":{"@type":"Answer","text":"Nein. In Gratkorn bieten wir nur Gruppenkurse an. Privatstunden (allein oder zu zweit) finden im Bad zur Sonne in Graz statt."}},
+{"@type":"Question","name":"Ab welchem Alter kann mein Kind mitmachen?","acceptedAnswer":{"@type":"Answer","text":"Privatstunden in Graz ab 3 Jahren. Die Ferien-Gruppen in Gratkorn sind für Kinder ab 5 Jahren."}},
+{"@type":"Question","name":"Was kostet der Einstieg?","acceptedAnswer":{"@type":"Answer","text":"Die Probestunde in Graz kostet 35 € (30 Min, Kinder unter 7) oder 50 € (45 Min), zzgl. Badeintritt. Die Gruppen-Intensivwoche in Gratkorn kostet 129 € (Frühbucher, danach 149 €), Eintritt inklusive."}},
+{"@type":"Question","name":"An welchen Tagen sind die Privatstunden?","acceptedAnswer":{"@type":"Answer","text":"Dienstags und sonntags im Bad zur Sonne, Graz."}}]}</script>
+</div>
